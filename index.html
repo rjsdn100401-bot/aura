@@ -668,8 +668,8 @@ const POT=[
 {n:'달빛 포션',t:'신화',c:'#8fa8ff',l:'#eef1ff',x:4.5,r:30,need:{신화:2,전설:3}},
 {n:'창조의 포션',t:'태초',c:'#ff8ad0',l:'#ffffff',x:7,r:30,need:{태초:1,신화:2}},
 // 여기부터 특별한 포션 (순서를 바꾸면 안 됨). d: 설명, pn: 재료로 쓰는 포션
-{n:'백 번의 포션',t:'초월',c:'#3fd8c8',l:'#e4fffa',x:1,r:10,need:{초월:1,태초:2},d:'10번 뽑기가 <b>100번 뽑기</b>로 바뀌어요. 10번 쓸 수 있어요'},
-{n:'하늘문 포션',t:'초월',c:'#b06aff',l:'#fff0b8',x:1,r:1,need:{초월:1,신화:8},d:'다음 1번은 절반 확률로 <b>태초</b>, 절반 확률로 <b>초월이나 무한</b>이 나와요'},
+{n:'백 번의 포션',t:'초월',c:'#3fd8c8',l:'#e4fffa',x:1,r:10,need:{초월:2,태초:2},d:'10번 뽑기가 <b>100번 뽑기</b>로 바뀌어요. 10번 쓸 수 있어요'},
+{n:'하늘문 포션',t:'초월',c:'#b06aff',l:'#fff0b8',x:1,r:1,need:{초월:2,태초:2},d:'다음 1번은 절반 확률로 <b>태초</b>, 절반 확률로 <b>초월이나 무한</b>이 나와요'},
 {n:'무한의 포션',t:'무한',c:'#ff5f9a',l:'#ffffff',x:1,r:1,need:{},pn:{6:2,7:2},d:'다음 1번은 <b>무한</b>이 반드시 나와요'}];
 // 지금 확률에 영향을 주는 포션. 백 번의 포션(6)은 확률과 상관없고, 時間의 마지막 시련 중에는 하늘문·무한(7, 8)을 아껴 둠
 const lk=()=>{const R=rush();for(let i=POT.length-1;i>=0;i--)if(i!==6&&S.buff[i]>0&&!(R&&i>6))return i;return-1};
@@ -1941,13 +1941,15 @@ const news=()=>{const d=fbk.d,q=d.query(d.collection(fbk.db,'pulls'),d.orderBy('
 const cloud=()=>{accUI('');if(!FB)return;if(!S.name&&!tagOf())accOpen(true);fbReady.then(()=>fbk.h.onAuthStateChanged(fbk.auth,u=>{cu=u;cOn=false;off?.();off=null;room2=null;accUI();if(!u)return;$('acc').hidden=true;const go=k=>pull(true).then(()=>{news();accUI('');rkSig='';rkPush(true)?.catch(()=>{})}).catch(()=>{if(cu!==u)return;if(!k)memo('서버 기록을 아직 못 불러왔어요. 계속 해볼게요.','#ff9a5a');setTimeout(()=>cu===u&&!cOn&&go(k+1),6000)});go(0)})).catch(()=>accUI('로그인 서버에 연결하지 못했어요. 새로고침해 주세요.'))};
 return cloud})();
 // ── 새 버전 안내: 올릴 때마다 BUILD와 version.json의 build를 같은 숫자로 1씩 올림. 시련 중에는 띄우지 않음 ──
-const BUILD=12;let updNew=0,updAt=0,updMute=0,updGo=false;
-const updCheck=async()=>{if(!/^https?:$/.test(location.protocol)||document.hidden||Date.now()-updAt<60000)return;updAt=Date.now();try{const r=await fetch('version.json?t='+updAt,{cache:'no-store'});if(r.ok)updNew=+(await r.json()).build||0}catch{}};
-const updUI=()=>{const quiet=S.q||S.pend||cut||!$('door').hidden||!$('acc').hidden;$('upd').hidden=!(updNew>BUILD)||!!quiet||Date.now()<updMute;if(updGo&&!busy&&!cut&&!S.q&&!S.pend){updGo=false;save();location.reload()}};
+const BUILD=13;let updNew=0,updAt=0,updMute=0,updGo=false,updAgain=false;
+const updCheck=async()=>{if(!/^https?:$/.test(location.protocol)||document.hidden||Date.now()-updAt<60000)return;updAt=Date.now();try{const r=await fetch('version.json?t='+updAt,{cache:'no-store'});if(!r.ok)return;const n=+(await r.json()).build||0;if(n<=BUILD){updNew=0;return}if(n===updNew)return;
+  // 새 파일이 정말 내려오는지 확인하고, 브라우저에 남은 옛날 파일도 새 파일로 바꿔 둔 다음에만 안내
+  const h=await fetch(location.href.split('#')[0],{cache:'reload'});if(h.ok&&(await h.text()).includes('const BUILD='+n+';'))updNew=n}catch{}};
+const updUI=()=>{const quiet=S.q||S.pend||cut||!$('door').hidden||!$('acc').hidden;$('upd').hidden=!(updNew>BUILD)||!!quiet||Date.now()<updMute;if(updGo&&!busy&&!cut&&!S.q&&!S.pend){updGo=false;save();if(updAgain){const u=new URL(location.href);u.searchParams.set('v',updNew);location.replace(u)}else location.reload()}};
 $('updno').onclick=()=>{updMute=Date.now()+6e5;updUI()};
 $('updgo').onclick=()=>{if(auto)$('auto').click();updGo=true;try{sessionStorage.setItem('dokkaebi-upd',updNew+' '+Date.now())}catch{}$('updgo').disabled=true;setTimeout(()=>{updGo=false;$('updgo').disabled=false},20000);updUI()};
-// 방금 새로고침했는데 아직 옛 파일이 온 경우에는 5분 뒤에 다시 안내
-try{const[v,t]=(sessionStorage.getItem('dokkaebi-upd')||'').split(' ');if(+v>BUILD)updMute=+t+3e5}catch{}
+// 방금 새로고침했는데 아직 옛 파일이 온 경우에는 1분 뒤에 다시 안내하고, 그때는 주소를 바꿔 옛 파일을 확실히 피함
+try{const[v,t]=(sessionStorage.getItem('dokkaebi-upd')||'').split(' ');if(+v>BUILD){updMute=+t+6e4;updAgain=true}}catch{}
 // 아이폰에서 글자를 두 번 눌러 확대되는 것 막기 (버튼과 입력칸은 빠르게 눌러도 그대로 동작)
 let tapT=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-tapT<350&&e.cancelable&&!e.touches.length&&!e.target.closest('button,input,textarea,select,a,#stage.big'))e.preventDefault();tapT=n},{passive:false});document.addEventListener('dblclick',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
 const updStart=()=>{updCheck();setInterval(updCheck,18e4);setInterval(updUI,1000);addEventListener('visibilitychange',updCheck)};
