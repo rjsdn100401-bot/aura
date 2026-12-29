@@ -885,7 +885,7 @@ const pick=()=>{if(dev&&fix>=0&&!(cond(A[fix])&&(S.q||S.pend)))return A[fix];con
 const pickHi=()=>{const{c,x}=fx(),w=odds(x,c?.noc).map((p,i)=>lv(A[i])>=(c?.min||2)&&!cond(A[i])?p:0);let r=Math.random()*w.reduce((a,b)=>a+b);for(const a of A)if((r-=w[a.id])<0&&w[a.id])return a;return A[c?.min?7:5]};
 const lock=v=>{busy=v;$('grid').classList.toggle('wait',v||auto);$('one').disabled=$('tenb').disabled=$('wear').disabled=$('brew').disabled=$('talb').disabled=$('rkb').disabled=$('namer').disabled=v||auto;$('one').textContent=v?(sk?sk[2]:'뽑는 중'):sk?sk[1]:'뽑기'};
 // seen: 이미 가진 신화는 2초 뒤부터 건너뛸 수 있음. 태초 이상은 퀘스트 중에만 같은 규칙, 그 밖에는 항상 끝까지 (개발자 모드 제외)
-const WAIT=2000,late=()=>cut.seen&&(cut.v===4||cut.v>4&&!!S.q),canSkip=()=>!cut.asking&&(!cut.a.ask||dev)&&!cut.no&&(dev||cut.v<4||(late()&&performance.now()-cut.t0>=WAIT));
+const WAIT=2000,late=()=>cut.seen&&(cut.v===4||cut.v===5||cut.v>5&&!!S.q),canSkip=()=>!cut.asking&&(!cut.a.ask||dev)&&!cut.no&&(dev||cut.v<4||(late()&&performance.now()-cut.t0>=WAIT));
 const cutscene=(best,seen,end)=>{
   const big=lv(best)>1,lead=big?1500:0,dur=best.dur||[0,1550,3700,6500,10000,14000,18000,24000][lv(best)],film=lv(best)>3;cut={a:best,seen,v:lv(best),t0:performance.now(),dur,lead,end:()=>{end();if(big&&!cut)bigT=setTimeout(shrink,film?2500:1700)}};
   $('stage').classList.toggle('big',big);if(big)scrollTo(0,0);$('stage').classList.toggle('movie',film);$('stage').classList.toggle('four',best.k==='four');
@@ -1945,7 +1945,7 @@ const news=()=>{const d=fbk.d,q=d.query(d.collection(fbk.db,'pulls'),d.orderBy('
 const cloud=()=>{accUI('');if(!FB)return;if(!S.name&&!tagOf())accOpen(true);fbReady.then(()=>fbk.h.onAuthStateChanged(fbk.auth,u=>{cu=u;cOn=false;off?.();off=null;room2=null;accUI();if(!u)return;$('acc').hidden=true;const go=k=>pull(true).then(()=>{news();accUI('');rkSig='';rkPush(true)?.catch(()=>{})}).catch(()=>{if(cu!==u)return;if(!k)memo('서버 기록을 아직 못 불러왔어요. 계속 해볼게요.','#ff9a5a');setTimeout(()=>cu===u&&!cOn&&go(k+1),6000)});go(0)})).catch(()=>accUI('로그인 서버에 연결하지 못했어요. 새로고침해 주세요.'))};
 return cloud})();
 // ── 새 버전 안내: 올릴 때마다 BUILD와 version.json의 build를 같은 숫자로 1씩 올림. 시련 중에는 띄우지 않음 ──
-const BUILD=14;let updNew=0,updAt=0,updMute=0,updGo=false,updAgain=false;
+const BUILD=15;let updNew=0,updAt=0,updMute=0,updGo=false,updAgain=false;
 const updCheck=async()=>{if(!/^https?:$/.test(location.protocol)||document.hidden||Date.now()-updAt<60000)return;updAt=Date.now();try{const r=await fetch('version.json?t='+updAt,{cache:'no-store'});if(!r.ok)return;const n=+(await r.json()).build||0;if(n<=BUILD){updNew=0;return}if(n===updNew)return;
   // 새 파일이 정말 내려오는지 확인하고, 브라우저에 남은 옛날 파일도 새 파일로 바꿔 둔 다음에만 안내
   const h=await fetch(location.href.split('#')[0],{cache:'reload'});if(h.ok&&(await h.text()).includes('const BUILD='+n+';'))updNew=n}catch{}};
