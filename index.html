@@ -10,7 +10,9 @@
 <style>
 /* 도깨비 밤: 짙은 흙빛 바탕, 크림색 글자, 감빛 강조. 무대 색은 장착한 아우라를 따라 바뀜 */
 :root{color-scheme:dark;--bg:#21130f;--card:#33201a;--ink:#fff1dc;--soft:#d9bda5;--hot:#ff7442}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;touch-action:manipulation}
+/* 두 번 눌러도 확대되지 않고, 글자가 선택되지 않게. 입력칸과 저장 코드는 예외. 두 손가락 확대는 그대로 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:#0000}input,textarea,select{-webkit-user-select:text;user-select:text}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gowun Dodum","Apple SD Gothic Neo",sans-serif;overflow-x:clip}
 h1,h2,b,button{font-family:"Jua","Apple SD Gothic Neo",sans-serif;font-weight:400}
 h1,h2,p{margin:0}
@@ -1581,13 +1583,15 @@ const news=()=>{const d=fbk.d,q=d.query(d.collection(fbk.db,'pulls'),d.orderBy('
 const cloud=()=>{accUI('');if(!FB)return;if(!S.name&&!tagOf())accOpen(true);fbReady.then(()=>fbk.h.onAuthStateChanged(fbk.auth,u=>{cu=u;cOn=false;off?.();off=null;room2=null;accUI();if(!u)return;$('acc').hidden=true;const go=k=>pull(true).then(()=>{news();accUI('')}).catch(()=>{if(cu!==u)return;if(!k)memo('서버 기록을 아직 못 불러왔어요. 계속 해볼게요.','#ff9a5a');setTimeout(()=>cu===u&&!cOn&&go(k+1),6000)});go(0)})).catch(()=>accUI('로그인 서버에 연결하지 못했어요. 새로고침해 주세요.'))};
 return cloud})();
 // ── 새 버전 안내: 올릴 때마다 BUILD와 version.json의 build를 같은 숫자로 1씩 올림. 시련 중에는 띄우지 않음 ──
-const BUILD=6;let updNew=0,updAt=0,updMute=0,updGo=false;
+const BUILD=7;let updNew=0,updAt=0,updMute=0,updGo=false;
 const updCheck=async()=>{if(!/^https?:$/.test(location.protocol)||document.hidden||Date.now()-updAt<60000)return;updAt=Date.now();try{const r=await fetch('version.json?t='+updAt,{cache:'no-store'});if(r.ok)updNew=+(await r.json()).build||0}catch{}};
 const updUI=()=>{const quiet=S.q||S.pend||cut||!$('door').hidden||!$('acc').hidden;$('upd').hidden=!(updNew>BUILD)||!!quiet||Date.now()<updMute;if(updGo&&!busy&&!cut&&!S.q&&!S.pend){updGo=false;save();location.reload()}};
 $('updno').onclick=()=>{updMute=Date.now()+6e5;updUI()};
 $('updgo').onclick=()=>{if(auto)$('auto').click();updGo=true;try{sessionStorage.setItem('dokkaebi-upd',updNew+' '+Date.now())}catch{}$('updgo').disabled=true;setTimeout(()=>{updGo=false;$('updgo').disabled=false},20000);updUI()};
 // 방금 새로고침했는데 아직 옛 파일이 온 경우에는 5분 뒤에 다시 안내
 try{const[v,t]=(sessionStorage.getItem('dokkaebi-upd')||'').split(' ');if(+v>BUILD)updMute=+t+3e5}catch{}
+// 아이폰에서 글자를 두 번 눌러 확대되는 것 막기 (버튼과 입력칸은 빠르게 눌러도 그대로 동작)
+let tapT=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-tapT<350&&e.cancelable&&!e.touches.length&&!e.target.closest('button,input,textarea,select,a,#stage.big'))e.preventDefault();tapT=n},{passive:false});document.addEventListener('dblclick',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
 const updStart=()=>{updCheck();setInterval(updCheck,18e4);setInterval(updUI,1000);addEventListener('visibilitychange',updCheck)};
 const start=d=>{const o=stored();load(d&&d.own&&!(o&&+o.n>+d.n)?d:o);begun=true;$('nosave').hidden=!!save();S.look=cleanLook(S.look);dress();tag();if(!S.name||typeof d?.draft==='string'){askName(true);if(d?.draft)$('nick').value=cleanName(d.draft)}connect();if(S.pend)setTimeout(()=>{if(S.pend&&!busy&&!cut)askQuest()},700);if(S.eq>=0)wear(A[S.eq]);render();requestAnimationFrame(frame);cloudStart();updStart()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>!begun?{}:({own:S.own,n:S.n,eq:S.eq,look:S.look,pot:S.pot,buff:S.buff,ch:S.ch,ceq:S.ceq,q:S.q,pend:S.pend,name:S.name,draft:$('door').hidden?null:$('nick').value}));
