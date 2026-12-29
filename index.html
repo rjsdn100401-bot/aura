@@ -553,7 +553,7 @@ $('opts').onclick=e=>{const q=e.target.closest('button');if(!q)return;const{k,i}
 
 const TIER=['일반','희귀','영웅','전설','신화','태초','조건','초월','무한'];
 // 조건 아우라의 도전 난이도: 아우라 번호:난이도(0 쉬운, 1 보통, 2 어려운). 안 적은 것은 난이도 제목 없이 맨 위에 나옴
-const HARD={},HN=['쉬운 도전','보통 도전','어려운 도전'];
+const HARD={48:0,50:1,49:2},HN=['쉬운 도전','보통 도전','어려운 도전'];
 const card=a=>`<div class="card"><button id="a${a.id}"><span class="pic" style="background:linear-gradient(${a.a},${a.z})"><canvas width="296" height="248"></canvas><svg viewBox="0 0 200 220" aria-hidden="true"><use href="#gob"/></svg></span><span></span><small></small></button>${lv(a)?`<button class="re" data-r="${a.id}" aria-label="${a.name} 컷신 다시 보기" hidden><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 1L11 6L2 11Z" fill="currentColor"/></svg>컷신</button>`:''}</div>`;
 const GR=[],group=(tag,t,L)=>{if(!L.length)return'';GR.push(L);return `<${tag}>${t}<span data-g="${GR.length-1}"></span></${tag}>`},cards=L=>L.map(card).join('');
 $('grid').innerHTML=TIER.map(t=>{const L=A.filter(a=>a.tier===t).sort((x,y)=>y.p-x.p),h=group('h3',t,L);return h+(t==='조건'?cards(L.filter(a=>!HN[HARD[a.id]]))+HN.map((n,i)=>{const M=L.filter(a=>HARD[a.id]===i);return group('h4',n,M)+cards(M)}).join(''):cards(L))}).join('');
