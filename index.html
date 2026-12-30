@@ -3180,15 +3180,15 @@ const G5={
   u(k,q){fly(...HM());S.iv=q>.9&&q<k.e;return q>k.e+.2},end(){S.iv=false},
   f(k,q){const o=sg(q,0,.2)*(1-sg(q,k.e-.2,k.e)),j=rnd(floor(q*12))<.25?(R0()-.5)*8:0;if(o>0){g.save();g.translate(j,0);big('조작이 거꾸로예요!',402,24,o*(q<2||floor(q*3)%2?1:.45));g.restore()}}}};
 let q5=[],qf=[],ng5=0,nx5=0,lastG='';
-const go5=()=>{clear5();S.gd=[];S.g5=null;S.iv=false;S.rl=null;nx5=t+.6;ng5=t+1.6;sd4=t+3;S.first=1};
+const go5=()=>{clear5();S.gd=[];S.g5=null;S.iv=false;S.rl=null;nx5=t+.6;ng5=t+1.6;S.gc=0;S.gn=1;sd4=t+3;S.first=1};
 const gimEnd=()=>{const k=S.g5;if(k){G5[k.k].end?.();S.g5=null;if(!S.dead)S.mv=true}S.iv=false};
 const gimGo=k=>{clear5();S.g5={k,t};S.lu=clk;G5[k].s(S.g5);sfx(()=>{for(const n of[0,1,7])tone(nt(n-12),0,.7,.12,'sawtooth',nt(n-13),.01)})};
 const run5=dt=>{const l=S.ph,v=1+l*.09;S.dt=dt;
  if(S.rl)return rally(dt);
- const k=S.g5;if(k){if(G5[k.k].u(k,t-k.t,dt)===true){gimEnd();nx5=t+.35}if(S.dead)return}
+ const k=S.g5;if(k){if(G5[k.k].u(k,t-k.t,dt)===true){gimEnd();S.gc++;ng5=max(ng5,t+1);nx5=t+.35}if(S.dead)return}
  else{fly(...HM());if(t>=nx5){if(S.first||S.ng){S.first=S.ng=0;if(!q5.length){q5=mixUp(Object.keys(G5).filter(k=>k!=='shadow'));if(!S.sh1){S.sh1=1;q5.push('shadow')}else q5.splice(floor(R0()*4)+1,0,'shadow');if(q5[q5.length-1]===lastG)q5.unshift(q5.pop())}gimGo(lastG=q5.pop())}else{if(!qf.length)qf=mixUp(Object.keys(P4));S.lp=qf.pop();nx5=t+P4[S.lp](min(1,l),v)+.1;S.ng=1}}}
- // 뽑기 공격이 도는 동안과 몇몇 기믹에서만 금빛 공격이 나옴
- if((!S.g5||G5[S.g5.k].gold)&&t>=ng5&&S.gd.filter(p=>!p.ret).length<(l>1?2:1)){const[x,y]=hood();S.lu=clk;S.gd.push({x,y:y+30,v:172+l*16,a:atan2(S.py-y,S.px-x),b:t,r:12});ng5=t+2.7-l*.3+R0()*.6;sfx(()=>{bell(nt(19),0,.16);tone(587,0,.3,.1,'triangle',880)})}
+ // 금빛 공격: 마지막 구간에서는 기믹을 하나나 둘 넘길 때마다 한 번씩만 나옴
+ if((l<2||S.gc>=S.gn)&&(!S.g5||l<2&&G5[S.g5.k].gold)&&t>=ng5&&!S.gd.some(p=>!p.ret)){const[x,y]=hood();S.lu=clk;S.gd.push({x,y:y+30,v:172+l*16,a:atan2(S.py-y,S.px-x),b:t,r:12});S.gc=0;S.gn=S.gn===1?2:1;ng5=t+2.7-l*.3+R0()*.6;sfx(()=>{bell(nt(19),0,.16);tone(587,0,.3,.1,'triangle',880)})}
  hazard(dt);if(S.dead)return;gdRun(dt,()=>{if(S.bhp===1){S.g5&&gimEnd();clear5();S.gd=[];S.rl={n:0,t,w:t+2.6};eaTone(300,.5);S.shake=12;Z.err();return}if(S.bhp===8||S.bhp===4){S.ph++;gimEnd();go(46)}})};
 // 마지막 대결: 새빨간 오류 덩어리를 서로 받아침. 아홉 번 주고받으면 끝. 쳐 낼 때마다 빨라짐
 const rTn=n=>eaTone(300*pow(40,min(1,n/(RN-1))),n?.25:.4),rV=n=>245*pow(1.11,n),redB=n=>sfx(()=>{tone(150+n*26,0,.26,.2,'sawtooth',70+n*14,.003);hiss(0,.16,'bandpass',900+n*260,500,.36,.001,2);for(let i=0;i<4;i++)tone(700+n*90,i*.035,.025,.11,'square')});
