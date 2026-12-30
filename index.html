@@ -2728,10 +2728,9 @@ const emTrail=(w0,name)=>{const r=Math.min(devicePixelRatio||1,2),vw=innerWidth,
   const sp=emC(w*r,h*r),q=sp.getContext('2d'),mk=()=>{q.setTransform(r,0,0,r,0,0);q.clearRect(0,0,w,h);const L=[emC(w*r,h*r),emC(w*r,h*r)].map(k=>{const z=k.getContext('2d');z.scale(r,r);return z});if(w0)try{draw(L[0],L[1],w/2,cy-top,s,w0,4)}catch{}const G=emG();q.drawImage(L[0].canvas,0,0,w,h);if(G)q.drawImage(G.im,w/2-130,cy-top-157,260,270);q.drawImage(L[1].canvas,0,0,w,h);q.globalAlpha=1;q.font=getComputedStyle($('nm')).font;q.textAlign='center';q.textBaseline='middle';q.fillStyle=getComputedStyle($('nm')).color;q.shadowColor='#000a';q.shadowBlur=8;q.fillText(name,w/2,nr.top+nr.height/2-B0.top-top);q.shadowBlur=0};mk();
   const M=[{x:0,y:0,a:15,b:11}],bx=X-w/2,by=B0.top+top,st=(o)=>g.drawImage(sp,bx+o.x,by+o.y,w,h);let k=0;const t0=performance.now();
   let sg0=0;const ok=!!emG();
-  // 0.5초 동안 화면을 가득 채움. 느린 기기에서도 같은 시간에 끝나게 시간으로 계산
-  const f=()=>{const e=performance.now()-t0,due=Math.min(56,floor(e/500*56));if(!ok&&emG()&&k<9)mk();
-    for(;k<due;k++){if(k===16)M.push({...M[0],a:-19,b:13});if(k===26)M.push({...M[1],a:17,b:-21});if(k===36)M.push({...M[2],a:-27,b:-16},{...M[0],a:24,b:23});
-      for(const o of M){o.x+=o.a;o.y+=o.b;if(abs(bx+o.x+w/2-vw/2)>vw/2)o.a=-o.a;if(by+o.y+h/2<0||by+o.y+h/2>vh)o.b=-o.b;st(o)}}
+  // 0.05초에 한 장씩 0.5초 동안 뒤로 복제됨. 느린 기기에서도 같은 시간에 끝나게 시간으로 계산
+  const f=()=>{const e=performance.now()-t0,due=Math.min(10,floor(e/50));if(!ok&&emG()&&k<9)mk();
+    for(;k<due;k++){for(const o of M){o.x+=o.a;o.y+=o.b;if(abs(bx+o.x+w/2-vw/2)>vw/2)o.a=-o.a;if(by+o.y+h/2<0||by+o.y+h/2>vh)o.b=-o.b;st(o)}}
     const z=e<170?0:e<340?1:2;if(z!==sg0||!e){sg0=z;emLen([.11,.065,.044][z])}
     if(e>=500)return emFreeze();requestAnimationFrame(f)};emLen(.11);st(M[0]);f()};
 const emFreeze=()=>{emZ=true;emDead=true;document.documentElement.classList.add('emz');emLen(.027);emT=setTimeout(em404,1500)};
