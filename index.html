@@ -402,7 +402,7 @@ footer button{margin:10px 8px 0 0;font-size:16px;color:var(--ink)}
 #stage.big.cut.empc,#stage.cut.empc{background:#fff}#stage.big.cut.movie.empc #say{background:none}#stage.cut.empc :is(#say,#say b){color:#0c0d10!important;text-shadow:none!important}#stage.empc #hero{opacity:0!important}#a146 svg{opacity:0}#a146:not(.no) .pic{box-shadow:inset 0 0 0 1px #dde0e6}
 #toasts .tt-emp{background:#fff;color:#0c0d10;border:1.5px solid #0c0d10;border-radius:0;padding:22px 34px;box-shadow:none}.tt-emp .tl{color:#0c0d10}.tt-emp .tg{background:none;color:#555b68;border:0}.tt-emp .tn{color:#0c0d10;text-shadow:none;font-size:34px;letter-spacing:.08em}
 #secp{display:contents}#secp[hidden]{display:none}
-#stage.erg #hero{animation:erg .285s steps(1) infinite}@keyframes erg{0%{transform:none}34%{transform:translate(9px,-3px)}67%{transform:translate(-7px,2px)}}@media(prefers-reduced-motion:reduce){:root:not(.mo) #stage.erg #hero{animation:none}}
+#stage.erg #hero .bob{animation-play-state:paused!important}
 .emz *{animation-play-state:paused!important}#emc{position:fixed;inset:0;width:100%;height:100%;z-index:30}
 html.em4,html.em4 body{overflow:hidden!important;background:#fff!important}#em4{position:fixed;inset:0;z-index:2147483647;background:#fff;color:#000;padding:8px;font:16px/normal "Times New Roman",Times,serif;text-align:left;cursor:default;color-scheme:light}#em4 h1{font:bold 2em/normal "Times New Roman",Times,serif;margin:.67em 0;color:#000}#em4 p{margin:1em 0;color:#000}
 .emv,.emv *{visibility:hidden!important}.emno #hero :is(.bob,#echo,#amu){visibility:hidden}#emw{position:fixed;inset:0;z-index:6;background:#fff}html:has(#emw),html:has(#emw) body{overflow:hidden}.emact #devb{display:none!important}
@@ -1182,7 +1182,7 @@ const pickHi=()=>{const{c,x}=fx(),w=odds(x,c?.noc).map((p,i)=>lv(A[i])>=(c?.min|
 const lock=v=>{busy=v;$('grid').classList.toggle('wait',v||auto);$('one').disabled=$('tenb').disabled=$('wear').disabled=$('brew').disabled=$('talb').disabled=$('rkb').disabled=$('namer').disabled=v||auto;if(!v&&erOn())$('tenb').disabled=true;$('auto').disabled=!auto&&erOn();$('one').textContent=v?(sk?sk[2]:'뽑는 중'):sk?sk[1]:'뽑기'};
 // seen: 이미 가진 신화는 2초 뒤부터 건너뛸 수 있음. 태초 이상은 퀘스트 중에만 같은 규칙, 그 밖에는 항상 끝까지
 const WAIT=2000,late=()=>cut.seen&&(cut.v===4||cut.v===5||cut.v>5&&!!S.q),canSkip=()=>!cut.asking&&(!cut.a.ask||dev)&&!cut.no&&(dev||cut.v<4||(late()&&performance.now()-cut.t0>=WAIT));
-const cutscene=(best,seen,end)=>{
+const cutscene=(best,seen,end)=>{emQ();
   const big=lv(best)>1,lead=big&&best.k!=='emp'?1500:0,dur=best.k==='emp'?15500:best.dur||[0,1550,3700,6500,10000,14000,18000,24000,36000][lv(best)],film=lv(best)>3;cut={a:best,seen,v:lv(best),t0:performance.now(),dur,lead,end:()=>{end();if(big&&!cut)bigT=setTimeout(shrink,film?2500:1700)}};
   $('stage').classList.toggle('big',big);if(big)scrollTo(0,0);$('stage').classList.toggle('movie',film);$('stage').classList.toggle('four',best.k==='four');$('stage').classList.toggle('empc',best.k==='emp');
   cutSound(best,lv(best),dur/1000,lead/1000);$('stage').classList.add('cut');$('nm').textContent=big?'':best.tier+'!';$('sub').textContent=film?best.tier+' 등급':'화면을 누르면 건너뛰어요';if(film)$('say').setAttribute('aria-live','polite');timer=setTimeout(()=>cut&&cut.end(),dur);
@@ -1196,10 +1196,11 @@ const chips=L=>L.length<=10?L.map(a=>`<li><i style="background:${a.d}"></i>${a.n
 const roll=n=>{const er=erOn(),hs=[];let gl=false;if(erOn()){n=1;if(auto)$('auto').click()}
   if(busy)return;clearTimeout(backT);shrink();lock(true);$('ten').innerHTML='';
   $('say').setAttribute('aria-live','off');
+  if(er||dev&&fix===EMP){emTap();emG()}
   let i=0;const spin=()=>{
     if(i++<9&&!rush()){tickS(i);let a;do a=A[floor(Math.random()*N)];while(hid2(a));$('nm').className='';hs.push(a.name);$('nm').textContent=a.name;$('sub').textContent=sk?sk[4]:'두구두구…';timer=setTimeout(spin,50+i*i*2.2);return}
-    if(!gl&&(er||dev&&fix===EMP)){gl=true;emG();return glE(hs.slice(-3),spin)}
-    if(n===10&&S.buff[6]>0&&!S.h6){S.buff[6]--;n=100}const ch=charmOn(),all=Array.from({length:n},pick),call=all.find(quest2),got=all.filter(a=>!quest2(a));if(ch?.ten&&n>=10&&!call&&!(dev&&fix>=0)&&!got.some(a=>lv(a)>=(ch.min||2)))got[n-1]=pickHi();if(call){got.forEach(a=>S.own[a.id]++);S.n+=n;S.pend=call.id;if(call.id===JID)S.jk=null;save();render();$('ten').innerHTML=chips(got);return askQuest()}const best=got.reduce((x,y)=>y.p<x.p?y:x),fresh=!S.own[best.id];
+    if(!gl&&(er||dev&&fix===EMP)){gl=true;return glE(hs.slice(-3),spin)}
+    if(n===10&&S.buff[6]>0&&!S.h6){S.buff[6]--;n=100}const ch=charmOn(),all=Array.from({length:n},pick),call=all.find(quest2),got=all.filter(a=>!quest2(a));if(ch?.ten&&n>=10&&!call&&!(dev&&fix>=0)&&!got.some(a=>lv(a)>=(ch.min||2)))got[n-1]=pickHi();if(call){got.forEach(a=>S.own[a.id]++);S.n+=n;S.pend=call.id;if(call.id===JID)S.jk=null;save();render();$('ten').innerHTML=chips(got);emQ();return askQuest()}const best=got.reduce((x,y)=>y.p<x.p?y:x),fresh=!S.own[best.id];
     const more=ch?.dup?got.filter(a=>lv(a)>2&&lv(a)<6&&Math.random()<ch.dup):[];got.concat(more).forEach(a=>S.own[a.id]++);S.n+=n;const last=S.q?.id===49&&S.q.g[10]===11&&got.some(a=>a.id===10);if(last){S.own[10]--;S.q.g[10]=12}save();if(best.id===EMP)return emGo(best,hs);if(er){erFx=Date.now()+7000;setTimeout(()=>{luck()},7200)}
     const end=()=>{clearTimeout(timer);const qk=rush()&&lv(best)<5&&best.k!=='clock';quiet();qk?sfx(()=>hiss(0,.03,'bandpass',S.n%2?1900:2700,2600,.6,.002,7)):winSound(best,lv(best),fresh);cut=null;$('stage').classList.remove('cut','movie','meet','empc');party=still.matches||qk||sk?.[0]==='jok'?0:lv(best);$('say').setAttribute('aria-live',qk?'off':'polite');const keep=SK[S.eq]&&best.id!==S.eq?S.eq:-1;wear(best,fresh);if(keep>=0){S.eq=keep;backT=setTimeout(()=>{if(!busy)wear(A[keep])},lv(best)>1?5500:3000)}burst=performance.now();if(sk?.[0]==='jok')jkPull(best);
     if(n>1)$('ten').innerHTML=chips(got)+more.map(a=>`<li><i style="background:${a.d}"></i>${a.name} +1 부적</li>`).join('');else if(more.length)$('sub').textContent+=' · 부적 효과로 1개 더!';
@@ -2634,7 +2635,7 @@ $('jkb').onclick=e=>{e.stopPropagation();if(cut||jkOn||!JKM)return;wake();if(!JK
 const jkPull=a=>{const e=$('a'+a.id)?.querySelector('canvas');if(e&&a.id!==JID)JKM?.pull({...a,hi:lv(a)>3},e)};
 addEventListener('pointerdown',()=>{if(sk?.[0]==='jok')wake()},{passive:true});
 const frame=now=>{requestAnimationFrame(frame);try{paint(now)}catch(e){console.error(e);size()}};
-const paint=now=>{if(emZ)return;if(emL)now=emL+(now-emL)%285;if(jkOn)return immTick(sk?.[0]==='imm',0);const lu=lk();
+const paint=now=>{if(emZ)return;if(emL){if(now-emP<105)return;emP=now;now=emL+(now-emL)%285}if(jkOn)return immTick(sk?.[0]==='imm',0);const lu=lk();
   b.clearRect(0,0,W,H);f.clearRect(0,0,W,H);
   const x=W/2,y=H*.77-108,q=(now-burst)/700,jok=sk?.[0]==='jok'&&!cut,jw=jok&&!!JKM;if(!jw)JKM?.rest();const bk=jwOn?0:cut?cut.v>3?0:.3:1;JKM?.bgm(sk?.[0]==='jok',bk);immTick(sk?.[0]==='imm',bk);
   const dt=Math.min(.05,(now-last)/1000);last=now;
@@ -2700,13 +2701,26 @@ try{const[v,t]=(sessionStorage.getItem('dokkaebi-upd')||'').split(' ');if(+v>BUI
 // 아이폰에서 글자를 두 번 눌러 확대되는 것 막기 (버튼과 입력칸은 빠르게 눌러도 그대로 동작)
 let tapT=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-tapT<350&&e.cancelable&&!e.touches.length&&!e.target.closest('button,input,textarea,select,a,#stage.big'))e.preventDefault();tapT=n},{passive:false});document.addEventListener('dblclick',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
 // ══ 시크릿+ Empty 연출 ══ 진짜 기록은 먼저 저장하고, 새로고침 뒤의 '텅 빈 게임'은 저장이 꺼진 채(begun=false)로 돌아감
-let emOn=0,emZ=false,emL=0,emDead=false,emR=false,emD=null,emN=0,emAt=0,emT=0;
+let emP=0,emOn=0,emZ=false,emL=0,emDead=false,emR=false,emD=null,emN=0,emAt=0,emT=0;
 const EMK=KEY+'-empty',emF=()=>{try{return localStorage.getItem(EMK)==='1'}catch{return false}},emSet=v=>{try{v?localStorage.setItem(EMK,'1'):localStorage.removeItem(EMK);return emF()===!!v}catch{return false}};
-// 에러 포션 뽑기: 이름 세 개가 똑같이 되풀이되는 버그
-const glE=(hs,cb)=>{let i=0;const n=still.matches?6:21;emL=performance.now();$('stage').classList.add('erg');const f=()=>{if(i>=n){emL=0;$('stage').classList.remove('erg');return cb()}const h=hs[i%hs.length];$('nm').textContent=h;sfx(()=>{tone(pen(i%3),0,.05,.16,'square');if(i%3===2)hiss(0,.05,'bandpass',900,900,.22)});i++;timer=setTimeout(f,95)};f()};
-const glStop=cb=>{emZ=true;document.documentElement.classList.add('emz');timer=setTimeout(()=>{emZ=false;document.documentElement.classList.remove('emz');cb()},still.matches?200:750)};
+// 진짜로 멈췄을 때 나는 소리: 방금 게임에서 나던 소리를 녹음해 두었다가 그 조각이 걸린 것처럼 되풀이
+let emR0=null,emB=null;
+const emTap=()=>{try{if(emR0||!wake()||!ac)return;const n=ac.createScriptProcessor(1024,1,1),L=floor(ac.sampleRate*.32),r={n,L,d:new Float32Array(L),i:0};n.onaudioprocess=e=>{const x=e.inputBuffer.getChannelData(0);for(let k=0;k<x.length;k++){r.d[r.i]=x[k];r.i=(r.i+1)%L}};mas.connect(n);n.connect(ac.destination);emR0=r}catch{emR0=null}};
+const emUntap=()=>{const r=emR0;emR0=null;if(r)try{r.n.onaudioprocess=null;mas.disconnect(r.n);r.n.disconnect()}catch{}};
+const emStk=()=>{const r=emR0;if(!r||mute||emB)return emUntap();try{const sr=ac.sampleRate,B=ac.createBuffer(1,r.L,sr),d=B.getChannelData(0);let m=0,p=0;for(let k=0;k<r.L;k++)d[k]=r.d[(r.i+k)%r.L];emUntap();for(let k=0;k<r.L;k++)if(abs(d[k])>m){m=abs(d[k]);p=k}
+  // 조용할 때는 '톡' 하는 이름 넘어가는 소리를 대신 씀
+  if(m<.012){m=0;p=0;for(let k=0;k<r.L;k++){const t=k/sr;d[k]=(sin(TAU*330*t)*.6+sin(TAU*662*t)*.25+(Math.random()-.5)*.3)*Math.exp(-t*26);m=Math.max(m,abs(d[k]))}}
+  for(let k=0;k<r.L;k++)d[k]*=.8/m;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=B;s.loop=true;s.loopStart=0;s.loopEnd=.285;g.gain.value=.42;s.connect(g);g.connect(ac.destination);s.start(0,0);mas.gain.value=0;emB={s,g,p:p/sr,T:r.L/sr}}catch{emB=null}};
+// 걸린 조각의 길이(초): 길면 '타닥타닥', 짧으면 '드드드', 아주 짧으면 '지이이—'
+const emLen=l=>{if(!emB)return;try{const a=Math.max(0,Math.min(emB.p-.004,emB.T-l-.001));emB.s.loopStart=a;emB.s.loopEnd=a+l;emB.g.gain.value=l<.05?.26:.42}catch{}};
+const emQ=()=>{emUntap();if(!emB)return;try{emB.s.stop();emB.s.disconnect()}catch{}emB=null;try{mas.gain.value=VOL}catch{}};
+// 에러 포션 뽑기: 렉이 걸린 것처럼 같은 장면이 되풀이됨. 도깨비의 움직임도 같은 곳으로 되돌아감
+const emBob=()=>{try{return document.querySelector('#hero .bob').getAnimations()[0]}catch{}};
+const glE=(hs,cb)=>{let i=0;const n=still.matches?6:19,an=emBob(),c0=an?.currentTime||0;emL=performance.now();$('stage').classList.add('erg');emStk();const f=()=>{if(i>=n){emL=0;emZ=false;$('stage').classList.remove('erg');return cb()}$('nm').textContent=hs[i%hs.length];try{if(an)an.currentTime=c0+i%3*95}catch{}
+  const hold=i===7||i===12||i===16;emZ=false;if(i===12)emLen(.14);if(i===16)emLen(.07);if(i===7)emLen(.095);if(i===8)emLen(.285);i++;if(hold)requestAnimationFrame(()=>{if(emL)emZ=true});timer=setTimeout(f,hold?290:95)};f()};
+const glStop=cb=>{emZ=true;document.documentElement.classList.add('emz');emLen(.031);setTimeout(()=>{try{emB.g.gain.value=0}catch{}},still.matches?120:620);timer=setTimeout(()=>{emQ();emZ=false;document.documentElement.classList.remove('emz');cb()},still.matches?200:950)};
 const emGo=(a,hs)=>{const w0=S.eq>=0&&S.eq!==EMP?A[S.eq]:null;S.eq=EMP;const ok=emSet(true)&&!!save();if(auto){auto=false;$('auto').setAttribute('aria-pressed','false')}clearTimeout(timer);clearTimeout(backT);
-  if(!ok){emSet(false);return emFilm()}
+  if(!ok){emQ();emSet(false);return emFilm()}
   emOn=1;emTrail(w0,w0?w0.name:hs[hs.length-1])};
 const emTrail=(w0,name)=>{const r=Math.min(devicePixelRatio||1,2),vw=innerWidth,vh=innerHeight,c=emC(vw*r,vh*r),g=c.getContext('2d');c.id='emc';g.scale(r,r);document.body.append(c);scrollTo(0,0);
   $('nm').className='';$('nm').textContent=name;const B0=$('stage').getBoundingClientRect(),nr=$('nm').getBoundingClientRect(),X=B0.left+B0.width/2,cy=H*.77-108,s=Math.min(112,W*.27),w=Math.min(vw,W,400),top=Math.max(0,cy-s*2.1),bot=nr.bottom-B0.top+6,h=bot-top;
@@ -2716,9 +2730,9 @@ const emTrail=(w0,name)=>{const r=Math.min(devicePixelRatio||1,2),vw=innerWidth,
   const f=()=>{const e=performance.now()-t0;if(e>6000)return emFreeze();if(k===3)mk();
     if(e>3000&&M.length<2)M.push({...M[0],a:-19,b:13});if(e>4000&&M.length<3)M.push({...M[1],a:17,b:-21});if(e>5000&&M.length<5)M.push({...M[2],a:-27,b:-16},{...M[0],a:24,b:23});
     for(let j=0,n=e>4200?2:1;j<n;j++)for(const o of M){o.x+=o.a;o.y+=o.b;if(abs(bx+o.x+w/2-vw/2)>vw/2)o.a=-o.a;if(by+o.y+h/2<0||by+o.y+h/2>vh)o.b=-o.b;st(o)}
-    if(k%2===0)sfx(()=>tone(pen(1),0,.05,.15,'square'));try{if(ac)mas.gain.value=k%4<2?VOL:VOL*.12}catch{}k++;emT=setTimeout(f,50)};st(M[0]);f()};
-const emFreeze=()=>{emZ=true;emDead=true;document.documentElement.classList.add('emz');try{ac?.suspend()?.catch?.(()=>{})}catch{}emT=setTimeout(em404,1500)};
-const em404=()=>{const d=document.createElement('div');d.id='em4';d.innerHTML='<h1>404 Not Found</h1><p>The requested URL was not found on this server.</p>';document.title='404 Not Found';for(const e of document.body.children)e.inert=true;document.body.append(d);document.documentElement.classList.add('em4');$('emc')?.remove();document.activeElement?.blur?.();
+    if(k===0)emLen(.285);if(k===30)emLen(.19);if(k===54)emLen(.11);if(k===76)emLen(.065);if(k===96)emLen(.044);k++;emT=setTimeout(f,50)};st(M[0]);f()};
+const emFreeze=()=>{emZ=true;emDead=true;document.documentElement.classList.add('emz');emLen(.027);emT=setTimeout(em404,1500)};
+const em404=()=>{emQ();try{mas.gain.value=0;ac.suspend()?.catch?.(()=>{})}catch{}const d=document.createElement('div');d.id='em4';d.innerHTML='<h1>404 Not Found</h1><p>The requested URL was not found on this server.</p>';document.title='404 Not Found';for(const e of document.body.children)e.inert=true;document.body.append(d);document.documentElement.classList.add('em4');$('emc')?.remove();document.activeElement?.blur?.();
   // 새로고침 단추가 없는 곳(홈 화면 앱)에서도 갇히지 않게
   emT=setTimeout(()=>location.reload(),matchMedia('(display-mode:standalone)').matches||navigator.standalone?12000:60000)};
 // 새로고침한 뒤: 로그인 화면처럼 보이지만 아무것도 입력받지 않음
