@@ -2329,7 +2329,7 @@ const mImm=(e,t,s,X,Y,a)=>{const cy=H*.42,z=sg(e,25.9,27.8),mx=sg(e,31,33),L=sg(
   flash('#ffffff',Math.max(1-abs(e-16.45)/.9,(1-abs(e-21.3)/.25)*.45,1-abs(e-25.95)/.6))}
  if(z){IMB.film=e>31?20:12;revW('imm',()=>bgImm(t,X,Y,mx*.15),X,Y,s,a,t,z,e,mx,['#fff4c8','#ffb84a','#ff5a4a'],'#fff8e8');IMB.film=null;if(mx){for(let i=0;i<30;i++){const q=(t*.16*(.6+rnd(i))+rnd(i+4))%1,g=i%4?b:f;at(g,W*rnd(i+9)+sin(t+i)*26,H*(1-q),t+i,()=>feather(g,-12,0,0,26,7,IG[i%4],mx*sin(q*PI)))}for(const d of[31,32.2,33.4,34.6])wave1(X,Y-s*.5,e,d,1.6,H*.8,'#ffe08a',12)}}};
 // 배경음악 재생기: 파일은 필요할 때만 받고, 다른 소리와 같은 스위치(mas)를 거침
-const IMB={film:null,s:null,g:null,t0:0,L:38.4,F:{},pos(){return this.film??(this.s&&ac?(((ac.currentTime-this.t0)%this.L)+this.L)%this.L:null)},get(n){return this.F[n]||(this.F[n]=fetch(`immortal/${n}.mp3?v=1`).then(r=>{if(!r.ok)throw Error(n);return r.arrayBuffer()}).then(x=>new Promise((y,z)=>ac.decodeAudioData(x,y,z))).catch(e=>{setTimeout(()=>delete this.F[n],5000);throw e}))},
+const IMB={film:null,s:null,g:null,t0:0,L:38.4,F:{},pos(){return this.film??(this.s&&ac?(((ac.currentTime-this.t0)%this.L)+this.L)%this.L:null)},get(n){return this.F[n]||(this.F[n]=fetch(`immortal/${n}.mp3?v=2`).then(r=>{if(!r.ok)throw Error(n);return r.arrayBuffer()}).then(x=>new Promise((y,z)=>ac.decodeAudioData(x,y,z))).catch(e=>{setTimeout(()=>delete this.F[n],5000);throw e}))},
  want:false,tick(on){if(on===this.want)return;this.want=on;if(!on){if(this.s){const s=this.s,g=this.g;this.s=null;try{g.gain.setTargetAtTime(0,ac.currentTime,.12);s.stop(ac.currentTime+.8)}catch{}}return}
   this.get('bgm').then(B=>{if(!this.want||this.s)return;const s=ac.createBufferSource(),g=ac.createGain(),n=ac.currentTime+.03;s.buffer=B;s.loop=true;s.loopStart=.3;s.loopEnd=.3+this.L;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.62,n+.25);s.connect(g);g.connect(mas);s.start(n,.3+9.5);this.t0=n-9.5;this.s=s;this.g=g}).catch(()=>{this.want=false;this.no=performance.now()+5000})}};
 addEventListener('pointerup',()=>{if(!mute&&sk?.[0]==='imm')wake()});
@@ -2412,7 +2412,7 @@ $('jkb').onclick=e=>{e.stopPropagation();if(cut||jkOn||!JKM)return;wake();if(!JK
 const jkPull=a=>{const e=$('a'+a.id)?.querySelector('canvas');if(e&&a.id!==JID)JKM?.pull({...a,hi:lv(a)>3},e)};
 addEventListener('pointerdown',()=>{if(sk?.[0]==='jok')wake()},{passive:true});
 const frame=now=>{requestAnimationFrame(frame);try{paint(now)}catch(e){console.error(e);size()}};
-const paint=now=>{if(jkOn)return;const lu=lk();
+const paint=now=>{if(jkOn)return immTick(false);const lu=lk();
   b.clearRect(0,0,W,H);f.clearRect(0,0,W,H);
   const x=W/2,y=H*.77-108,q=(now-burst)/700,jok=sk?.[0]==='jok'&&!cut,jw=jok&&!!JKM;if(!jw)JKM?.rest();JKM?.bgm(jok&&!mute);immTick(sk?.[0]==='imm'&&!cut&&!mute);
   const dt=Math.min(.05,(now-last)/1000);last=now;
