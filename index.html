@@ -1218,7 +1218,7 @@ const pick=()=>{if(dev&&fix>=0&&!(quest2(A[fix])&&(S.q||S.pend)))return A[fix];c
 const pickHi=()=>{const{c,x}=fx(),w=odds(x,c?.noc).map((p,i)=>lv(A[i])>=(c?.min||2)&&!quest2(A[i])?p:0);let r=Math.random()*w.reduce((a,b)=>a+b);for(const a of A)if((r-=w[a.id])<0&&w[a.id])return a;return A[c?.min?7:5]};
 const lock=v=>{busy=v;if(v)$('stage').classList.remove('shO');$('grid').classList.toggle('wait',v||auto);$('one').disabled=$('tenb').disabled=$('wear').disabled=$('brew').disabled=$('talb').disabled=$('rkb').disabled=$('namer').disabled=v||auto;if(!v&&erOn())$('tenb').disabled=true;$('auto').disabled=!auto&&erOn();$('one').textContent=v?(sk?sk[2]:'뽑는 중'):sk?sk[1]:'뽑기'};
 // seen: 이미 가진 신화는 2초 뒤부터 건너뛸 수 있음. 태초 이상은 퀘스트 중에만 같은 규칙, 그 밖에는 항상 끝까지
-const WAIT=2000,late=()=>cut.seen&&(cut.v===4||cut.v===5||cut.v>5&&!!S.q),canSkip=()=>!cut.asking&&(!cut.a.ask||dev)&&!cut.no&&(dev||cut.v<4||(late()&&performance.now()-cut.t0>=WAIT));
+const WAIT=2000,late=()=>cut.seen&&!isS(cut.a)&&cut.a.id!==EMP&&(cut.v===4||cut.v===5||cut.v>5&&!!S.q),canSkip=()=>!cut.asking&&(!cut.a.ask||dev)&&!cut.no&&(dev||cut.v<4||(late()&&performance.now()-cut.t0>=WAIT));
 const cutscene=(best,seen,end)=>{emQ();
   const big=lv(best)>1,lead=big&&best.k!=='emp'?1500:0,dur=best.k==='emp'?14500:best.dur||[0,1550,3700,6500,10000,14000,18000,24000,36000][lv(best)],film=lv(best)>3;cut={a:best,seen,v:lv(best),t0:performance.now(),dur,lead,end:()=>{end();if(big&&!cut)bigT=setTimeout(shrink,film?2500:1700)}};
   $('stage').classList.toggle('big',big);if(big)scrollTo(0,0);$('stage').classList.toggle('movie',film);$('stage').classList.toggle('four',best.k==='four');$('stage').classList.toggle('empc',best.k==='emp');
