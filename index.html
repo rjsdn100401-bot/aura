@@ -2635,9 +2635,9 @@ $('jkb').onclick=e=>{e.stopPropagation();if(cut||jkOn||!JKM)return;wake();if(!JK
 const jkPull=a=>{const e=$('a'+a.id)?.querySelector('canvas');if(e&&a.id!==JID)JKM?.pull({...a,hi:lv(a)>3},e)};
 addEventListener('pointerdown',()=>{if(sk?.[0]==='jok')wake()},{passive:true});
 const frame=now=>{requestAnimationFrame(frame);try{paint(now)}catch(e){console.error(e);size()}};
-const paint=now=>{if(emZ)return;if(emL){if(now-emP<105)return;emP=now;now=emL+(now-emL)%285}if(jkOn)return immTick(sk?.[0]==='imm',0);const lu=lk();
+const paint=now=>{if(emZ)return;if(emL){if(now-emP<105)return;emP=now;now=emL+(now-emL)%285}if(emBs){JKM?.bgm(sk?.[0]==='jok',0);return immTick(sk?.[0]==='imm',0)}if(jkOn)return immTick(sk?.[0]==='imm',0);const lu=lk();
   b.clearRect(0,0,W,H);f.clearRect(0,0,W,H);
-  const x=W/2,y=H*.77-108,q=(now-burst)/700,jok=sk?.[0]==='jok'&&!cut,jw=jok&&!!JKM;if(!jw)JKM?.rest();const bk=jwOn?0:cut?cut.v>3?0:.3:1;JKM?.bgm(sk?.[0]==='jok',bk);immTick(sk?.[0]==='imm',bk);
+  const x=W/2,y=H*.77-108,q=(now-burst)/700,jok=sk?.[0]==='jok'&&!cut,jw=jok&&!!JKM;if(!jw)JKM?.rest();const bk=jwOn||emSg?0:cut?cut.v>3?0:.3:1;JKM?.bgm(sk?.[0]==='jok',bk);immTick(sk?.[0]==='imm',bk);
   const dt=Math.min(.05,(now-last)/1000);last=now;
   if(sk&&!cut&&!still.matches)ph+=dt*(busy?.55:dim?.045:.02);
   const tq=S.q?.id===49,tim=sk?.[0]==='tim',mq=S.q?.id===50,mul=sk?.[0]==='mul',hot=S.q?.id===48||sk?.[0]==='hwa',T4=still.matches?4:now/1000,wnd=S.q?.id===81||sk?.[0]==='pung';if(wnd&&!cut){const z=busy&&!still.matches?1:0;bgWind(T4,x,y,z);if(tk^=1)pyWind(pc,pyre.width,pyre.height,T4,z)}const eth=S.q?.id===82||sk?.[0]==='earth';if(eth&&!cut){const k=S.q?mst():floor(T4/24)%4;bgToh(T4,x,y,k,busy&&!still.matches?1:0);if(tk^=1)pyToh(pc,pyre.width,pyre.height,T4,k)}const cd=S.q?.id>129?S.q.id-130:{cdj:0,cdq:1,cdk:2,cda:3}[sk?.[0]];if(cd>=0&&!cut){b.save();bgCard(cd,T4,x,y,S.q?mst():3,busy&&!still.matches?1:0);b.restore();if(tk^=1)pyCard(pc,pyre.width,pyre.height,T4,cd)}if(hot&&!cut)bgFire(T4,x,y,busy?1:S.q?.6:.25);
@@ -2705,15 +2705,16 @@ let emP=0,emOn=0,emZ=false,emL=0,emDead=false,emR=false,emD=null,emT=0;
 const EMK=KEY+'-empty',emF=()=>{try{return localStorage.getItem(EMK)==='1'}catch{return false}},emSet=v=>{try{v?localStorage.setItem(EMK,'1'):localStorage.removeItem(EMK);return emF()===!!v}catch{return false}};
 // 진짜로 멈췄을 때 나는 소리: 방금 게임에서 나던 소리를 녹음해 두었다가 그 조각이 걸린 것처럼 되풀이
 let emR0=null,emB=null;
-const emTap=()=>{try{if(emR0||!wake()||!ac)return;const n=ac.createScriptProcessor(1024,1,1),L=floor(ac.sampleRate*.32),r={n,L,d:new Float32Array(L),i:0};n.onaudioprocess=e=>{const x=e.inputBuffer.getChannelData(0);for(let k=0;k<x.length;k++){r.d[r.i]=x[k];r.i=(r.i+1)%L}};mas.connect(n);n.connect(ac.destination);emR0=r}catch{emR0=null}};
-const emUntap=()=>{const r=emR0;emR0=null;if(r)try{r.n.onaudioprocess=null;mas.disconnect(r.n);r.n.disconnect()}catch{}};
+const emTap=()=>{try{if(emR0||!wake()||!ac)return;const n=ac.createScriptProcessor(1024,1,1),L=floor(ac.sampleRate*.32),r={n,L,d:new Float32Array(L),i:0};n.onaudioprocess=e=>{const x=e.inputBuffer.getChannelData(0);for(let k=0;k<x.length;k++){r.d[r.i]=x[k];r.i=(r.i+1)%L}};mas.connect(n);JKM?.out()?.connect(n);n.connect(ac.destination);emR0=r}catch{emR0=null}};
+const emUntap=()=>{const r=emR0;emR0=null;if(r)try{r.n.onaudioprocess=null;mas.disconnect(r.n);r.n.disconnect()}catch{}if(r)try{JKM?.out()?.disconnect(r.n)}catch{}};
+const emJK=v=>{try{const o=JKM?.out();if(!o)return;o.gain.cancelScheduledValues(0);if(v)JKM.mutes();else o.gain.value=0}catch{}};
 const emStk=()=>{const r=emR0;if(!r||mute||emB)return emUntap();try{const sr=ac.sampleRate,B=ac.createBuffer(1,r.L,sr),d=B.getChannelData(0);let m=0,p=0;for(let k=0;k<r.L;k++)d[k]=r.d[(r.i+k)%r.L];emUntap();for(let k=0;k<r.L;k++)if(abs(d[k])>m){m=abs(d[k]);p=k}
   // 조용할 때는 '톡' 하는 이름 넘어가는 소리를 대신 씀
   if(m<.012){m=0;p=0;for(let k=0;k<r.L;k++){const t=k/sr;d[k]=(sin(TAU*330*t)*.6+sin(TAU*662*t)*.25+(Math.random()-.5)*.3)*Math.exp(-t*26);m=Math.max(m,abs(d[k]))}}
-  for(let k=0;k<r.L;k++)d[k]*=.8/m;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=B;s.loop=true;s.loopStart=0;s.loopEnd=.285;g.gain.value=.42;s.connect(g);g.connect(ac.destination);s.start(0,0);mas.gain.value=0;emB={s,g,p:p/sr,T:r.L/sr}}catch{emB=null}};
+  for(let k=0;k<r.L;k++)d[k]*=.8/m;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=B;s.loop=true;s.loopStart=0;s.loopEnd=.285;g.gain.value=.42;s.connect(g);g.connect(ac.destination);s.start(0,0);mas.gain.value=0;emJK(0);emB={s,g,p:p/sr,T:r.L/sr}}catch{emB=null}};
 // 걸린 조각의 길이(초): 길면 '타닥타닥', 짧으면 '드드드', 아주 짧으면 '지이이—'
 const emLen=l=>{if(!emB)return;try{const a=Math.max(0,Math.min(emB.p-.004,emB.T-l-.001));emB.s.loopStart=a;emB.s.loopEnd=a+l;emB.g.gain.value=l<.05?.26:.42}catch{}};
-const emQ=()=>{emUntap();if(!emB)return;try{emB.s.stop();emB.s.disconnect()}catch{}emB=null;try{mas.gain.value=VOL}catch{}};
+const emQ=()=>{emUntap();if(!emB)return;try{emB.s.stop();emB.s.disconnect()}catch{}emB=null;try{mas.gain.value=VOL}catch{}emJK(1)};
 // 에러 포션 뽑기: 렉이 걸린 것처럼 같은 장면이 되풀이됨. 도깨비의 움직임도 같은 곳으로 되돌아감
 const emBob=()=>{try{return document.querySelector('#hero .bob').getAnimations()[0]}catch{}};
 const glE=(hs,cb)=>{let i=0;const n=still.matches?6:19,an=emBob(),c0=an?.currentTime||0;emL=performance.now();$('stage').classList.add('erg');emStk();const f=()=>{if(i>=n){emL=0;emZ=false;$('stage').classList.remove('erg');return cb()}$('nm').textContent=hs[i%hs.length];try{if(an)an.currentTime=c0+i%3*95}catch{}
@@ -2723,7 +2724,7 @@ const emGo=()=>{S.eq=EMP;const ok=emSet(true)&&!!save();if(auto){auto=false;$('a
   if(!ok){emQ();emSet(false);return emFilm()}
   emOn=1;emFreeze()};
 const emFreeze=()=>{emZ=true;emDead=true;document.documentElement.classList.add('emz');emLen(.027);emT=setTimeout(em404,1500)};
-const em404=()=>{emQ();try{mas.gain.value=0;ac.suspend()?.catch?.(()=>{})}catch{}const d=document.createElement('div');d.id='em4';d.innerHTML='<h1>404 Not Found</h1><p>The requested URL was not found on this server.</p>';document.title='404 Not Found';for(const e of document.body.children)e.inert=true;document.body.append(d);document.documentElement.classList.add('em4');document.activeElement?.blur?.();
+const em404=()=>{emQ();emJK(0);try{mas.gain.value=0;ac.suspend()?.catch?.(()=>{})}catch{}const d=document.createElement('div');d.id='em4';d.innerHTML='<h1>404 Not Found</h1><p>The requested URL was not found on this server.</p>';document.title='404 Not Found';for(const e of document.body.children)e.inert=true;document.body.append(d);document.documentElement.classList.add('em4');document.activeElement?.blur?.();
   // 새로고침 단추가 없는 곳(홈 화면 앱)에서도 갇히지 않게
   emT=setTimeout(()=>location.reload(),matchMedia('(display-mode:standalone)').matches||navigator.standalone?12000:60000)};
 // 새로고침한 뒤: 로그인 화면처럼 보이지만 아무것도 입력받지 않음 (비밀번호 칸은 점 그림일 뿐, 진짜 입력칸으로 바꾸지 말 것)
