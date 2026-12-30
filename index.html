@@ -2730,20 +2730,23 @@ const em404=()=>{emQ();try{mas.gain.value=0;ac.suspend()?.catch?.(()=>{})}catch{
 const emAct=d=>{emD=d;emOn=2;const o=stored()||{};S.name=cleanName(o.name);S.look=cleanLook(o.look);dress();tag();emG();$('sub').textContent=allT();render();document.documentElement.classList.add('emact');emR=true;requestAnimationFrame(frame);
   const w=document.createElement('section');w.id='emlog';w.setAttribute('role','dialog');w.setAttribute('aria-label','로그인');w.innerHTML='<div><h2>로그인</h2><p class="f"></p><p class="f pw" aria-hidden="true">••••••••</p><button id="emgo">로그인하기</button><p id="emm" aria-live="polite"></p></div>';w.querySelector('.f').textContent=S.name||'도깨비';document.body.append(w);$('emgo').focus({preventScroll:true})};
 // 가짜 축하 알림: 하나씩 뜨다가 점점 빨라져서 화면을 다 덮고, 다 걷히면 세상이 까맣게 변해 있음
+// 소리는 진짜 축하 알림(toast)과 똑같은 종소리. 수십 개가 겹쳐도 버벅이지 않게 한 번만 만들어 두고 되풀이해서 씀
+let emTB=null;const emTone=()=>{if(emTB)return;const a0=ac,b0=bus,o=new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,floor(a0.sampleRate*2.2),a0.sampleRate);try{ac=o;bus=o.destination;arp([12,16,19,24],0,.08,.12)}finally{ac=a0;bus=b0}const r=o.startRendering();r?.then?.(B=>{emTB=B}).catch(()=>{})};
+const emDing=v=>sfx(()=>{if(!emTB)return arp([12,16,19,24],0,.08,.12);const s=ac.createBufferSource(),g=ac.createGain();s.buffer=emTB;g.gain.value=v;s.connect(g);g.connect(base);s.start()});
 const emFlood=()=>{const Z=document.createElement('div');Z.id='emf';Z.setAttribute('aria-hidden','true');document.body.append(Z);const vw=innerWidth,vh=innerHeight,nm=(S.name||'도깨비')+'님',C=[],cx=Math.max(2,Math.ceil(vw/210)),cy=Math.ceil(vh/42);
   for(let p=0;p<2;p++){const L=[];for(let y=0;y<=cy;y++)for(let x=0;x<=cx;x++)L.push([(x+(y%2?.5:0)+p*.25)*vw/cx,(y+p*.5)*vh/cy]);for(let k=L.length-1;k>0;k--){const r=floor(R0()*(k+1));[L[k],L[r]]=[L[r],L[k]]}C.push(...L)}
-  const mk=(x,y)=>{const d=document.createElement('div'),i=document.createElement('i'),p=document.createElement('p'),a=document.createElement('b'),n=document.createElement('b');a.textContent=nm;n.textContent='{None}';p.append(a,'이 ',n,'을 뽑았어요!');d.append(i,p);d.style.left=x+'px';d.style.top=y+'px';Z.append(d);return d};
+  const mk=(x,y)=>{const d=document.createElement('div'),i=document.createElement('i'),p=document.createElement('p'),a=document.createElement('b'),n=document.createElement('b');a.textContent=nm;n.textContent='{None}';p.append(a,'이 ',n,'을 뽑았어요!');d.append(i,p);d.style.left=x+'px';d.style.top=y+'px';Z.append(d);if(!still.matches)d.animate([{translate:'0 -24px',opacity:0},{translate:'none',opacity:1}],{duration:260,easing:'ease-out'});return d};
   const col=floor((vh-20)/56);let k=0,gap=1500,q=0,sa=0;const T0=[];
   const f=()=>{const now=performance.now();let n=1;if(gap<24)n=Math.max(2,Math.ceil(C.length/110));
     for(;n>0;n--){if(k<Math.min(col,12)){const d=mk(vw/2,10+26+k*56);T0.push(d);setTimeout(()=>d.isConnected&&!Z.dataset.end&&q<C.length*.5&&d.remove(),6000)}else if(q<C.length)mk(...C[q++]);k++}
-    if(now-sa>45){sa=now;sfx(()=>tone(nt(12),0,.06,.09,'triangle'))}
+    if(now-sa>60){sa=now;emDing(Math.max(.4,Math.min(1,gap/260)))}
     if(q===C.length||q>=C.length)return emClear(Z);gap=Math.max(20,gap*.8);timer=setTimeout(f,gap)};f()};
 const emClear=Z=>{Z.dataset.end=1;const w=document.createElement('div');w.id='emw';document.body.append(w);scrollTo(0,0);
   // 가득 찬 채로 잠깐 멈췄다가, 먼저 뜬 것부터 사라짐
   setTimeout(()=>{const L=[...Z.children],t0=performance.now();let k=0;const g=()=>{const due=floor(L.length*Math.min(1,((performance.now()-t0)/2600)**1.5));for(;k<due;k++)L[k].remove();if(k<L.length)return requestAnimationFrame(g);Z.remove();emDark(w)};g()},900)};
 // 까만 화면. 보스전이 들어갈 자리 (지금은 잠시 뒤 하얗게 밝아지며 Empty가 나타남)
 const emDark=w=>{emOn=6;setTimeout(()=>{w.classList.add('w');setTimeout(emEnd,1700)},4000)};
-const emRoll=()=>{emOn=4;lock(true);let i=0;const f=()=>{if(i++<9){tickS(i);let a;do a=A[floor(Math.random()*N)];while(hid2(a));$('nm').textContent=a.name;$('sub').textContent='두구두구…';timer=setTimeout(f,50+i*i*2.2);return}
+const emRoll=()=>{emOn=4;sfx(emTone);lock(true);let i=0;const f=()=>{if(i++<9){tickS(i);let a;do a=A[floor(Math.random()*N)];while(hid2(a));$('nm').textContent=a.name;$('sub').textContent='두구두구…';timer=setTimeout(f,50+i*i*2.2);return}
   $('nm').textContent='{None}';$('sub').textContent='\u00a0';document.documentElement.classList.add('emno');lock(false);timer=setTimeout(()=>{emOn=5;emFlood()},3000)};f()};
 const emHit=(e)=>{if(emDead||!emOn)return;const b0=e.target.closest?.('button'),id=b0?.id;if(e.type==='click'){if(emOn===2&&id==='emgo'){emOn=2.5;pop();b0.disabled=true;$('emm').textContent='연결하는 중…';setTimeout(()=>{$('emlog').remove();emOn=3},1200)}else if(emOn===3&&(id==='one'||id==='tenb'||id==='auto'))emRoll();else if(emOn===3&&id==='snd')return}e.stopImmediatePropagation();if(e.cancelable&&e.type!=='pointerdown')e.preventDefault()};
 for(const n of['click','pointerdown','submit'])addEventListener(n,emHit,true);
