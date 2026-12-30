@@ -20,7 +20,7 @@ button{font-size:18px;color:inherit;border:0;border-radius:14px;min-height:48px;
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 button:disabled{opacity:.55;cursor:default}
 .in{max-width:1080px;margin:auto;padding-inline:16px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){:root:not(.mo) *,:root:not(.mo) *::before,:root:not(.mo) *::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -173,7 +173,7 @@ footer button{margin:10px 8px 0 0;font-size:16px;color:var(--ink)}
 </style>
 <section id="col" class="in"><header><h2>내 아우라</h2><span id="got"></span><button id="fold" aria-expanded="true" aria-controls="grid">접기</button></header><div id="grid"></div></section>
 <section id="odds"><div class="in"><div class="ohd"><h2>뽑힐 확률</h2></div><p id="note"></p><div id="bars"></div></div></section>
-<footer class="in"><p>모은 아우라와 포션, 부적, 꾸민 모습은 로그인하면 자동으로 서버에 저장돼요. 어느 기기에서든 같은 아이디로 이어서 할 수 있어요. 로그인하지 않으면 이 브라우저에만 저장돼요.</p><p id="nosave" hidden>지금 이 브라우저에서는 기록이 저장되지 않아요. 크롬이나 사파리에서 열거나 저장 코드를 꼭 만들어 두세요.</p><button id="accb">로그인</button><button id="bakb">저장 코드</button><button id="reset">처음부터 다시 하기</button><button id="yes" hidden>네, 다 지울게요</button></footer>
+<footer class="in"><p>모은 아우라와 포션, 부적, 꾸민 모습은 로그인하면 자동으로 서버에 저장돼요. 어느 기기에서든 같은 아이디로 이어서 할 수 있어요. 로그인하지 않으면 이 브라우저에만 저장돼요.</p><p id="nosave" hidden>지금 이 브라우저에서는 기록이 저장되지 않아요. 크롬이나 사파리에서 열거나 저장 코드를 꼭 만들어 두세요.</p><button id="accb">로그인</button><button id="bakb">저장 코드</button><button id="movb" hidden>컷신 켜기</button><button id="reset">처음부터 다시 하기</button><button id="yes" hidden>네, 다 지울게요</button></footer>
 </main>
 <style>
 /* 水 화면과 水 퀘스트 화면 */
@@ -269,7 +269,7 @@ footer button{margin:10px 8px 0 0;font-size:16px;color:var(--ink)}
 #jkb{display:block;width:100%;min-height:66px;margin:0 0 14px;font-size:25px;border-radius:16px;color:#fff;background:linear-gradient(#d01c5a,#5a0628);border:2px solid #ffd98a;box-shadow:0 0 24px #ff2a7888;animation:jkb 1.9s ease-in-out infinite}#jkb[hidden]{display:none}.jrel #jkb{background:linear-gradient(#8a5ae0,#3a1880);border-color:#d8c0ff;box-shadow:0 0 24px #b06aff88}@keyframes jkb{50%{box-shadow:0 0 38px #ff2a78}}
 .jok #sheet button{background:#34196a}.jok #sheet #done{background:var(--hot);color:#14042c}.jok #grid button[aria-pressed=true]{box-shadow:0 0 0 3px var(--hot)}.jok #odds{background:#2a1250;color:#f4ecff}.jrel #odds{background:#5a0a3c;color:#fff4e0}.jok .row div{background:#ffffff1f}.jok .row i{background:linear-gradient(90deg,#8a3aff,#ff4a9a)}
 #c2 .g2c{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;margin-top:10px}#c2 h4{margin:0}
-@media(prefers-reduced-motion:reduce){#jkb{animation:none}}
+@media(prefers-reduced-motion:reduce){:root:not(.mo) #jkb{animation:none}}
 /* 시간 화면과 시간 퀘스트 화면 */
 :is(.tq,.tim){--bg:#0b0a14;--card:#221c36;--ink:#fff8dc;--soft:#cfc49a;--hot:#ffe100;background:linear-gradient(#0b0a14,#1d1830 60%,#4a3c14) fixed}
 .t1{--bg:#120509;--card:#3a141c;background:linear-gradient(#120509,#35101a 60%,#7a3414) fixed!important}
@@ -340,7 +340,7 @@ footer button{margin:10px 8px 0 0;font-size:16px;color:var(--ink)}
 .dim4 #grid button{border-bottom:3px solid #ff3d8b}.dim4 #grid button[aria-pressed=true]{box-shadow:inset 0 0 0 4px var(--hot)}
 .dim4 #odds{background:#0c3038;color:#e9fffb}.dim4 .row div{background:#ffffff1f}.dim4 .row i{background:#ff3d8b}
 .dim4 #sheet button{background:#1a3a48}.dim4 #sheet .sw button{background-image:none}
-@media (prefers-reduced-motion:reduce){.dim4 #hero .bob{animation:none!important}}
+@media (prefers-reduced-motion:reduce){:root:not(.mo) .dim4 #hero .bob{animation:none!important}}
 
 /* 초월·무한·불멸 추가 테마 */
 .swt{color-scheme:light;--bg:#ffe4ec;--card:#fffaf6;--ink:#5a2a3a;--soft:#8a5a68;--hot:#ff7ab0;background:linear-gradient(#ffb8d4,#ffd9d0 45%,#ffd0de) fixed}.swt #one{background:linear-gradient(#ff9ac4,#ff6aa4);color:#4a0f28}.swt #sheet button{background:#ffe0ea}.swt #odds{background:#ffc8dc;color:#4a1a2c}.swt .row i{background:repeating-linear-gradient(115deg,#ff6aa4 0 8px,#fff 8px 14px)}
@@ -364,14 +364,16 @@ footer button{margin:10px 8px 0 0;font-size:16px;color:var(--ink)}
 .ceye #one{border:3px solid #ffd86a;border-radius:50%/60%;min-height:86px;box-shadow:0 0 28px #a86affaa;text-shadow:0 0 6px #04010c,0 0 10px #04010c,0 2px 3px #04010c}.ceye #pad button:not(#one){border-radius:40px;border:2px solid #c86aff}
 .imm #one{border-radius:12px;min-height:80px;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 6px #d8862a,0 0 34px #ffb84a}.imm #pad button:not(#one){border:2px solid #ffd86a;border-radius:10px}.imm :is(#ttl,h2){text-shadow:0 0 14px #ff8a3a}
 .imm.ash{--bg:#131119;--card:#2c2934;--ink:#f0eef4;--soft:#b8b2c4;--hot:#a49eac;background:linear-gradient(#0e0c14,#26232e 55%,#4c4856) fixed}.imm.ash #one{background:linear-gradient(#8c8694,#5a5664);color:#fff;box-shadow:inset 0 0 0 3px #a49eac,inset 0 0 0 6px #4c4754}.imm.ash #pad button:not(#one){border-color:#7c7684}.imm.ash #sheet button{background:#3c3844}.imm.ash #odds{background:#211f29;color:#f0eef4}.imm.ash :is(#ttl,h2){text-shadow:none}
-.immT{background:linear-gradient(90deg,#fff,#ffe08a,#ff7a3a,#e8304a,#ff7a3a,#ffe08a,#fff) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 1px 1px #3a0414) drop-shadow(0 0 7px #ff8a3aaa);animation:imn 7s linear infinite}@keyframes imn{to{background-position:300% 0}}@media(prefers-reduced-motion:reduce){.immT{animation:none}}
+.immT{background:linear-gradient(90deg,#fff,#ffe08a,#ff7a3a,#e8304a,#ff7a3a,#ffe08a,#fff) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 1px 1px #3a0414) drop-shadow(0 0 7px #ff8a3aaa);animation:imn 7s linear infinite}@keyframes imn{to{background-position:300% 0}}@media(prefers-reduced-motion:reduce){:root:not(.mo) .immT{animation:none}}
 #toasts .tt-par{background:linear-gradient(#2a1660,#0c0626);border-radius:60px 60px 10px 10px;box-shadow:inset 0 0 0 3px #d8b04a,inset 0 0 0 6px #2a1a4a,0 0 24px #c890ffaa;padding:20px 60px 18px;overflow:hidden}#toasts .tt-par .dr{width:34px;height:54px;border-radius:17px 17px 2px 2px;border:2px solid #d8b04a;bottom:14px;background:var(--w);box-shadow:0 0 12px var(--w);animation:ttd1 3s ease-in-out infinite}@keyframes ttd1{50%{transform:perspective(90px) rotateY(var(--a))}}.tt-par .tn{color:#fff;text-shadow:3px 2px 0 #5fd0ffbb,-3px -1px 0 #ff9a5abb,0 0 14px #c890ff}
 #toasts .tt-hgl{background:linear-gradient(#ffdf94,#f0a850 55%,#d8786a);border-radius:0;clip-path:polygon(0 0,100% 0,100% 12%,95% 50%,100% 88%,100% 100%,0 100%,0 88%,5% 50%,0 12%);padding:18px 46px;color:#2a1008}.tt-hgl .tl{color:#2a1008}.tt-hgl .tg{background:#3a1430;color:#ffe9b0}#toasts .tt-hgl .sd{width:4px;height:4px;border-radius:50%;background:#fff6d0;top:-6px;animation:ttd2 1.8s linear infinite}@keyframes ttd2{to{transform:translateY(150px)}}.tt-hgl .tn{color:#3a0f2a;text-shadow:0 1px 0 #fff0c0,0 0 12px #fff0c0}
 #toasts .tt-lot{background:radial-gradient(circle at 50% 110%,#ffd6e6,#ff9ac0 45%,#8a5aa8);border-radius:50% 50% 30px 30px/46% 46% 30% 30%;padding:30px 52px 18px;color:#38082a;box-shadow:inset 0 0 0 3px #fff8,0 0 26px #ff9ac0aa;overflow:hidden}.tt-lot .tl{color:#38082a}.tt-lot .tg{background:#5a1a4a;color:#fff}#toasts .tt-lot .lp{left:calc(50% - 17px);bottom:-20px;width:34px;height:150px;border-radius:50% 50% 40% 40%/70% 70% 30% 30%;background:linear-gradient(#ffffff88,#ffffff10);transform-origin:50% 100%;transform:rotate(var(--a));animation:ttd3 3s ease-in-out infinite alternate}@keyframes ttd3{from{transform:rotate(calc(var(--a)*.6))}}.tt-lot .tn{color:#7a0c4a;text-shadow:0 1px 0 #fff,0 0 12px #fff}
 #toasts .tt-ceye{background:radial-gradient(ellipse at 50% 50%,#0a0424 0 38%,#5a2ab0 62%,#c86aff 78%,#ffd86a 92%);border-radius:50%/50%;padding:30px 66px;box-shadow:0 0 0 4px #1a0c3c,0 0 0 6px #ffd86a,0 0 30px #a86affcc;animation:ttd4 3.4s ease-in-out infinite}@keyframes ttd4{0%,88%,100%{transform:none}93%{transform:scaleY(.12)}}.tt-ceye .tn{color:#fff4c8;text-shadow:0 0 14px #c86aff,0 0 4px #0a0424}.tt-ceye .tl{text-shadow:0 0 5px #0a0424,0 0 5px #0a0424}
 #toasts .tt-imm{background:linear-gradient(#5a0c24,#c8402a 60%,#ffb84a);border-radius:14px;margin-top:74px;padding:22px 34px 20px;box-shadow:inset 0 0 0 3px #fff4c8,inset 0 0 0 6px #a8381a,0 0 44px #ffb84a,0 0 90px #ff5a3a88;animation:ttd5 6s ease-in-out infinite}@keyframes ttd5{0%,24%,100%{filter:none}8%,16%{filter:grayscale(1) brightness(.62)}20%{filter:brightness(1.7)}}.tt-imm .wg{width:150px;height:120px;bottom:calc(100% - 30px)}.tt-imm .w0{right:calc(50% + 8px)}.tt-imm .w1{left:calc(50% + 8px);transform:scaleX(-1)}.tt-imm .wg path{transform-box:fill-box;transform-origin:100% 100%;animation:ttd6 2.4s ease-in-out infinite alternate}@keyframes ttd6{from{transform:rotate(9deg) scale(.93)}}.tt-imm .tg{background:#fff4c8;color:#7a0c1a}.tt-imm .tn{font-size:42px;background:linear-gradient(90deg,#fff,#ffe9a0,#ffc23a,#fff,#ffe9a0) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #5a0c14) drop-shadow(0 0 8px #3a0410);animation:imn 5s linear infinite}.tt-imm .tl{text-shadow:0 1px 3px #3a0410,0 0 4px #3a0410}
 </style>
+<div id="mov" role="region" aria-label="컷신 설정" hidden><p>이 기기는 애니메이션 효과가 꺼져 있어서 <b>컷신이 안 나와요</b>. 켤까요? (번쩍이는 장면이 있어요)</p><div><button id="movy">컷신 켜기</button><button id="movn">이대로 하기</button></div></div>
 <div id="toasts" role="status" aria-live="polite"></div>
+<style>#mov{position:fixed;z-index:7;inset:auto 12px max(12px,env(safe-area-inset-bottom));margin:auto;width:fit-content;max-width:min(460px,calc(100% - 24px));background:#150a08f7;color:#fff1dc;border:2px solid #ffd34d;border-radius:16px;padding:14px 16px;box-shadow:0 6px 20px #0009;word-break:keep-all;line-height:1.45}#mov[hidden]{display:none}#mov p{margin:0 0 10px}#mov div{display:flex;gap:8px}#mov button{flex:1;font-size:17px;min-height:46px;padding:4px 10px;background:#ffffff1f;color:#fff1dc}#mov #movy{background:#ffd34d;color:#2a0f05}</style>
 <style>#upd{position:fixed;z-index:7;inset:62px 12px auto;margin:auto;width:fit-content;max-width:min(440px,calc(100% - 24px));display:flex;align-items:center;gap:10px;background:#150a08f2;color:#fff1dc;border:2px solid #ffd34d;border-radius:16px;padding:9px 10px 9px 16px;box-shadow:0 6px 20px #0009}#upd[hidden]{display:none}#upd p{word-break:keep-all;line-height:1.35}#upd button{flex:none;font-size:16px;min-height:44px;padding:4px 13px;background:#ffffff1f;color:#fff1dc}#upd #updgo{background:#ffd34d;color:#2a0f05}</style>
 <div id="upd" role="status" hidden><p>새 버전이 나왔어요!</p><button id="updgo">새로고침</button><button id="updno">나중에</button></div>
 <form id="door" role="dialog" aria-label="이름 정하기" autocomplete="off" hidden><div><svg viewBox="0 0 200 220" aria-hidden="true"><use href="#gob"/></svg><h2>이름을 정해줘!</h2><input id="nick" maxlength="10" aria-label="게임에서 쓸 이름" placeholder="10글자까지" enterkeyhint="done"><p>같이 접속한 사람에게 보여요. 진짜 이름 말고 별명을 써주세요.</p><div class="go"><button type="button" id="rnd">랜덤</button><button id="enter">시작하기</button></div><button type="button" id="bakd">저장 코드로 이어서 하기</button></div></form>
@@ -1078,7 +1080,12 @@ $('reset').onclick=()=>{pop(2);const y=$('yes');y.hidden=!y.hidden;$('reset').te
 $('yes').onclick=()=>{if(busy)return;if(auto)$('auto').click();clearTimeout(timer);clearTimeout(backT);lock(false);S.own.fill(0);S.more=[];S.dx=[];S.dn=0;S.pot.fill(0);S.pp.fill(0);S.buff.fill(0);S.ch.fill(0);S.ceq=-1;S.sel=-1;S.off=false;S.h6=false;S.g2=[];S.jk=null;S.js=0;S.jr=0;S.q=null;S.pend=0;S.n=0;S.eq=-1;show=null;sky();$('ten').innerHTML='';$('nm').textContent='아우라를 뽑아봐!';$('sub').textContent=allT();save();render();$('reset').click()};
 
 // 무대 그리기
-const still=matchMedia('(prefers-reduced-motion:reduce)'),B=$('back'),F=$('front'),b=B.getContext('2d'),f=F.getContext('2d');
+// 기기에서 애니메이션을 꺼 두면 컷신도 안 나옴 → 게임 안에서 따로 켤 수 있음 (mo: null 아직 안 고름, 1 켬, 0 끔)
+let mo=null;try{mo=localStorage.getItem('dokkaebi-motion')}catch{}
+const movUI=()=>{document.documentElement.classList.toggle('mo',mo==='1');$('mov').hidden=!RM.matches||mo!==null;$('movb').hidden=!RM.matches;$('movb').textContent=mo==='1'?'컷신 끄기':'컷신 켜기'},movSet=v=>{mo=v;try{localStorage.setItem('dokkaebi-motion',v)}catch{}movUI()};
+$('movy').onclick=()=>movSet('1');$('movn').onclick=()=>movSet('0');$('movb').onclick=()=>movSet(mo==='1'?'0':'1');
+const RM=matchMedia('(prefers-reduced-motion:reduce)'),still={get matches(){return RM.matches&&mo!=='1'}},B=$('back'),F=$('front'),b=B.getContext('2d'),f=F.getContext('2d');
+movUI();RM.addEventListener?.('change',movUI);
 const pyre=$('pyre'),pc=pyre.getContext('2d');let tk=0,ph=.2,last=0,W=1,H=1,burst=-1e9;
 const size=()=>{pyre.width=innerWidth/2;pyre.height=innerHeight/2;const r=Math.min(devicePixelRatio||1,2);W=B.clientWidth;H=B.clientHeight;for(const c of[B,F]){c.width=W*r;c.height=H*r;c.getContext('2d').setTransform(r,0,0,r,0,0)}};
 const ro=new ResizeObserver(size);ro.observe(B);size();
