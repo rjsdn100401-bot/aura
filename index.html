@@ -2775,7 +2775,7 @@ const warpC={},warp=(s,x,y,o,tt)=>{const c=warpC[s]||(warpC[s]=(()=>{const c=emC
 let gb=null;const gobP=()=>{if(gb)return gb;const G=emG();if(!G)return null;const c=emC(32,33),q=c.getContext('2d');q.drawImage(G.im,0,0,32,33);try{const d=q.getImageData(0,0,32,33),p=d.data;for(let i=0;i<p.length;i+=4){const v=p[i]*.3+p[i+1]*.59+p[i+2]*.11,z=[34,92,150,205,250][min(4,floor(v/255*5.4))];p[i]=p[i+1]=p[i+2]=z;p[i+3]=p[i+3]>110?255:0}q.putImageData(d,0,0)}catch{}return gb=c};
 const HP=['.##.##.','#######','#######','.#####.','..###..','...#...'];
 const body=(x,y)=>{if(S.form===1){const c=gobP();if(c){g.imageSmoothingEnabled=false;g.globalAlpha=1;g.drawImage(c,x-34,y-38,68,70);return}}rc(x-22,y-22,44,44,1)};
-const pix=(x,y,k,f)=>{if(f)HP.forEach((r,j)=>[...r].forEach((c,i)=>c==='#'&&rc(x+(i-3.5)*k,y+(j-3)*k,k+.3,k+.3,1)));else rc(x-10,y-10,20,20,.72)};
+const pix=(x,y,k,f,v=1)=>{if(f)HP.forEach((r,j)=>[...r].forEach((c,i)=>c==='#'&&rc(x+(i-3.5)*k,y+(j-3)*k,k+.3,k+.3,v)));else rc(x-10,y-10,20,20,.72)};
 // 찢어짐: u가 0이면 붙어 있고 1이면 완전히 벌어짐
 const torn=(x,y,r,u,fn,k=0)=>{if(u<=0)return fn(x,y);const J=Array.from({length:9},(_,i)=>[(i%2?1:-1)*r*(.1+.16*rnd(i+k)),-r+i*r/4]);for(const m of[-1,1]){g.save();g.translate(x+m*u*r*.85,y+u*u*r*.5);g.rotate(m*u*.42);g.beginPath();g.moveTo(m*r*2.4,-r*2);g.lineTo(J[0][0],-r*2);J.forEach(([a,b])=>g.lineTo(a,b*1.8));g.lineTo(J[8][0],r*2);g.lineTo(m*r*2.4,r*2);g.closePath();g.clip();fn(0,0);g.restore()}for(let i=0;i<8;i++){const a=rnd(i+k)*TAU,d=u*r*(1+rnd(i+4)*1.4);rc(x+cos(a)*d,y+sin(a)*d+u*u*10,3.4,3.4,.8,1-u*.35)}};
 // 존재: 형태를 갖추지 못한 하얀 점들. 가운데가 텅 비어 있음
@@ -2785,7 +2785,7 @@ const field=()=>{const o=S.boxO;if(o>0){const w=(BX.x1-BX.x0)*S.boxS,h=(BX.y1-BX
  for(const l of S.lz){const u=t-l.t;if(u<l.w){const v=.12+.14*(floor(u*14)%2);l.v?rc(l.c-l.z/2,BX.y0+2,l.z,BX.y1-BX.y0-4,1,v):rc(BX.x0+2,l.c-l.z/2,BX.x1-BX.x0-4,l.z,1,v)}else{const k=l.z*(1-sg(u,l.w+.1,l.w+.34));l.v?rc(l.c-k/2,BX.y0+2,k,BX.y1-BX.y0-4,1):rc(BX.x0+2,l.c-k/2,BX.x1-BX.x0-4,k,1)}}
  if(S.form>=0&&S.show&&!(S.inv>t&&floor(t*14)%2&&!S.dead))torn(S.px,S.py,S.form?32:22,S.tear,body);
  for(const p of S.pr){const r=p.r;if(p.b){rc(p.x-r,p.y-r,r*2,r*2,1);rc(p.x-r+3,p.y-r+3,r*2-6,r*2-6,.1)}else{g.save();g.translate(p.x,p.y);g.rotate(p.a||0);rc(-r,-r,r*2,r*2,1);g.restore();rc(p.x-p.vx*.03-2,p.y-p.vy*.03-2,4,4,.7,.5)}}
- for(let i=0;i<S.mh;i++){const x=S.mh===1?CX:CX-19+i*38,u=S.ht[i];if(S.hv)torn(x,782,S.hv>1?16:11,u,(a,b)=>pix(a,b,4.2,S.hv>1),i+5)}
+ for(let i=0;i<S.mh;i++){const x=S.mh===1?CX:CX-26+i*52,u=S.ht[i];if(S.hv>1)torn(x,782,16,u*.5,(a,b)=>pix(a,b,4.2,1,mix(1,.42,u)),i+5);else if(S.hv)torn(x,782,11,u,(a,b)=>pix(a,b,4.2,0),i+5)}
  if(S.stick>0){const o=S.stick;if(PC){for(const[k,x,y]of[['W',66,766],['A',43,789],['S',66,789],['D',89,789]]){ln([[x-10,y-10],[x+10,y-10],[x+10,y+10],[x-10,y+10],[x-10,y-11]],2,.8,o);tx(k,x,y+1,14,1,o)}tx('움직이기',66,815,14,.7,o)}else{const{bx:x,by:y,dx,dy,r}=stickP;g.globalAlpha=o;g.strokeStyle=col(.75);g.lineWidth=3;g.beginPath();g.arc(x,y,r,0,TAU);g.stroke();g.globalAlpha=o;g.fillStyle=col(.9);g.beginPath();g.arc(x+dx,y+dy,21,0,TAU);g.fill()}}};
 const frame=()=>{g.setTransform(Q,0,0,Q,0,0);g.globalAlpha=1;g.fillStyle='#000';g.fillRect(0,0,W,H);const k=S.shake;g.save();g.translate((R0()-.5)*k,(R0()-.5)*k);V[seg].d?.(T);g.restore();
  // 낡은 화면: 가로줄과 잡음
