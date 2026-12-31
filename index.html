@@ -615,7 +615,7 @@ html.em4,html.em4 body{overflow:hidden!important;background:#fff!important}#em4{
 const $=i=>document.getElementById(i),TAU=Math.PI*2,{sin,cos,floor,abs}=Math;
 // 이름, 등급, 확률(%), 색 2개, 하늘색 2개, 모양
 const A=[
-['산들바람','일반',7.95669,'#e4fff0','#8fe0bd','#2d5a55','#8fb59a','wind'],
+['산들바람','일반',7.95742,'#e4fff0','#8fe0bd','#2d5a55','#8fb59a','wind'],
 ['이슬빛','일반',7.925,'#d8f6ff','#5fbde6','#1f4d63','#83b3b8','dew'],
 ['모닥불','일반',7.47,'#ffd257','#ff7a2e','#3a1a1c','#a5502f','fire'],
 ['번개구슬','희귀',2.23,'#fff79a','#ffd21f','#2b2f3c','#7a7a55','bolt'],
@@ -801,9 +801,9 @@ const A=[
 ['밤새 도는 레코드', '초월', 0.0035, '#fff0f8', '#ff5a9a', '#160828', '#8a2a5a', 'lpr9'],
 ['Velocity', '극한', 0.0001, '#fff0e0', '#ff6a10', '#140500', '#5a1c00', 'vlc'],
 ['특이점', '특이점', 5e-06, '#ffffff', '#d8d8d8', '#000000', '#0a0a0a', 'sng'],
-['영원한 밤의 백작', '불멸', 0.0005, '#fff0ee', '#ff2f45', '#12030a', '#7a0f24', 'vmp'],
-['별을 삼킨 드래곤', '불멸', 0.0005, '#fff6ff', '#c86aff', '#07021a', '#4a1470', 'drg'],
-['최후의 세라핌', '불멸', 0.0005, '#ffffff', '#5af0ff', '#04101c', '#0b5a78', 'srf']
+['영원한 밤의 백작', '불멸', 0.0002, '#fff0ee', '#ff2f45', '#12030a', '#7a0f24', 'vmp'],
+['별을 삼킨 드래곤', '불멸', 0.0002857143, '#fff6ff', '#c86aff', '#07021a', '#4a1470', 'drg'],
+['최후의 세라핌', '불멸', 0.0002857143, '#ffffff', '#5af0ff', '#04101c', '#0b5a78', 'srf']
 ].map(([name,tier,p,c,d,a,z,k],id)=>({id,name,tier,p,c,d,a,z,k}));
 const N=A.length,rnd=i=>{const x=sin(i*127.1+3.7)*43758.5453;return x-floor(x)},PI=Math.PI,LV={희귀:1,영웅:2,전설:3,신화:4,태초:5,조건:6,초월:6,'조건 II':6,무한:7,시크릿:7,불멸:8,'시크릿+':8,극한:9,특이점:10},SK={134:['jok','패 뒤집기','섞는 중','조커 아우라 뽑기','조커가 패를 섞는 중…'],24:['dim4','차원 열기','차원 이동 중','4차원 아우라 뽑기','다른 차원을 찾는 중…'],38:['pix','시작!','로딩 중','픽셀 아우라 뽑기','불러오는 중…'],39:['ink','붓 들기','먹 가는 중','수묵 아우라 뽑기','먹이 번지는 중…'],48:['hwa','불 지피기','타오르는 중','火 아우라 뽑기','불씨를 찾는 중…'],49:['tim','시간 돌리기','시간 감는 중','時間 아우라 뽑기','다른 시간을 찾는 중…'],50:['mul','물결 일으키기','물결치는 중','水 아우라 뽑기','물속을 들여다보는 중…'],78:['dream','잠들기','꿈꾸는 중','꿈속 아우라 뽑기','다른 꿈을 찾는 중…'],79:['inf','무한 반복','돌고 도는 중','영원 아우라 뽑기','모든 세계를 도는 중…'],80:['maker','세상 빚기','빚는 중','별을 빚는 아우라 뽑기','새 별을 빚는 중…'],81:['pung','바람 일으키기','바람 부는 중','風 아우라 뽑기','바람을 따라가는 중…'],82:['earth','땅 일구기','땅을 다지는 중','土 아우라 뽑기','땅속을 들여다보는 중…'],96:['paper','종이 접기','사각사각 접는 중','종이 아우라 뽑기','종이를 펼치는 중…'],97:['neon','접속하기','신호 찾는 중','네온 아우라 뽑기','신호를 찾는 중…'],98:['toy','장난감 꺼내기','뒤적뒤적','장난감 아우라 뽑기','상자를 뒤지는 중…'],99:['stair','한 칸 더 오르기','올라가는 중','무한 계단 아우라 뽑기','끝없이 올라가는 중…'],100:['kal','만화경 돌리기','빙글빙글','만화경 아우라 뽑기','무늬가 바뀌는 중…'],130:['cdj','시합 신청하기','달려가는 중','J 아우라 뽑기','카드를 섞는 중…'],131:['cdq','꽃 건네기','꽃 피우는 중','Q 아우라 뽑기','카드를 섞는 중…'],132:['cdk','칼 뽑기','칼을 드는 중','K 아우라 뽑기','카드를 섞는 중…'],133:['cda','패 뒤집기','뒤집는 중','A 아우라 뽑기','카드를 섞는 중…']},lv=a=>LV[a.tier]||0;
 const dot=(g,x,y,r,c,o)=>{g.globalAlpha=o;g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(r,0),0,TAU);g.fill()};
@@ -1043,7 +1043,7 @@ const POT=[
 // 9~14: 어둠의 포션. 어둠의 부적을 끼고 0~5번 포션을 만들 때 가끔 나옴. 올려 주는 행운이 2배
 for(let i=0;i<6;i++){const p=POT[i];POT.push({n:'어둠의 '+p.n,t:p.t,c:p.c,l:p.l,x:+(1+2*(p.x-1)).toFixed(2),r:p.r,need:{},dark:true})}
 // 15: 교환소에서만 나오는 포션. 조건 아우라를 뺀 모든 등급이 똑같은 확률로 나옴
-const ERX=5000,ERN=1;POT.push({n:'{Error} 포션',t:'???',c:'#ff2a6a',l:'#2ae0ff',x:ERX,r:ERN,need:{},err:true,d:`<b>행운 5,000배!</b> 딱 <b>한 번</b>만 뽑을 수 있어요<br>무한 84% · 불멸 14.8%<br>쓰는 동안 <b>다른 포션과 부적은 오류</b>가 나서 적용되지 않아요<br>아주 가끔, 도감에 없는 것이 나온대요…`});
+const ERX=5000,ERN=1;POT.push({n:'{Error} 포션',t:'???',c:'#ff2a6a',l:'#2ae0ff',x:ERX,r:ERN,need:{},err:true,d:`<b>행운 5,000배!</b> 딱 <b>한 번</b>만 뽑을 수 있어요<br>무한 85% · 불멸 11.2% · 초월 2.6%<br>쓰는 동안 <b>다른 포션과 부적은 오류</b>가 나서 적용되지 않아요<br>아주 가끔, 도감에 없는 것이 나온대요…`});
 // 16: 우주의 포션, 17: 어둠의 우주의 포션. 번호가 떨어져 있어서 행운 포션인지는 isL, 어둠은 isD로 물어봄
 POT.push({n:'우주의 포션',t:'무한',c:'#7a5cff',l:'#ffd6f6',x:8,r:10,need:{무한:1,초월:2}},{n:'어둠의 우주의 포션',t:'무한',c:'#7a5cff',l:'#ffd6f6',x:15,r:10,need:{},dark:true});
 const UP=16,isL=i=>i<6||i===UP,isD=i=>i>8&&i<15||i===17,dkOf=i=>i===UP?17:9+i,baseOf=i=>i===17?UP:i-9,MKL=[0,1,2,3,4,5,UP,6,7,8];
@@ -1535,7 +1535,7 @@ const render=()=>{
 };
 // 조건 아우라는 이름 밑에 확률 대신 문구
 const tierE=(e,a,x)=>{if(lv(a)>8){const w=document.createElement('span');w.className='t9 t9-'+a.k;w.textContent=a.tier;return e.replaceChildren(w,x)}if(!isS(a))return e.textContent=a.tier+x;const w=document.createElement('span');w.className='bwT';w.textContent=a.tier;e.replaceChildren(w,x)};
-const MOTTO={emp:'모든 것을 지운 자, 단 한 사람의 그림자',nul:'에러 포션 속에서만 1%',imm:'200,000분의 1 · 스러져도 다시 타오르는 자',lch:'200,000분의 1 · 죽음조차 비켜 가는 왕',twn:'200,000분의 1 · 억겁 끝에 다시 만난 낮과 밤',vmp:'200,000분의 1 · 아침을 돌려보낸 자',drg:'200,000분의 1 · 하늘을 다 먹고도 배고픈 자',srf:'200,000분의 1 · 만 년 동안 꺼지지 않은 불빛',mul:'모든 물길이 돌아오는 곳',hwa:'모든 불의 시작이자 끝',time:'어긋난 시간을 심판하는 자',pung:'머물지 않고 어디든 가는 바람',toh:'모든 생명을 품고 기르는 땅',jk:'가장 빠른 핼버드의 주인',qn:'마음마다 꽃을 피우는 여왕',kg:'들판과 성을 지키는 왕',ac:'처음이자 마지막 한 장',jkr:'카드에 갇힌 마지막 웃음'};
+const MOTTO={emp:'모든 것을 지운 자, 단 한 사람의 그림자',nul:'에러 포션 속에서만 1%',imm:'200,000분의 1 · 스러져도 다시 타오르는 자',lch:'200,000분의 1 · 죽음조차 비켜 가는 왕',twn:'200,000분의 1 · 억겁 끝에 다시 만난 낮과 밤',vmp:'500,000분의 1 · 아침을 돌려보낸 자',drg:'350,000분의 1 · 하늘을 다 먹고도 배고픈 자',srf:'350,000분의 1 · 만 년 동안 꺼지지 않은 불빛',mul:'모든 물길이 돌아오는 곳',hwa:'모든 불의 시작이자 끝',time:'어긋난 시간을 심판하는 자',pung:'머물지 않고 어디든 가는 바람',toh:'모든 생명을 품고 기르는 땅',jk:'가장 빠른 핼버드의 주인',qn:'마음마다 꽃을 피우는 여왕',kg:'들판과 성을 지키는 왕',ac:'처음이자 마지막 한 장',jkr:'카드에 갇힌 마지막 웃음'};
 const wear=(a,isNew)=>{S.eq=a.id;show=a;$('stage').classList.toggle('shO',a.k!=='emp');sky(a);$('nm').textContent=a.name;nameC($('nm'),a);tierE($('sub'),a,(isS(a)?'':` · ${MOTTO[a.k]||pct(a.p)}`)+(isNew?' · 처음 뽑았어요!':''))};
 const btr=(a,b)=>SPT(a.tier)||lv(a)>lv(b)||lv(a)===lv(b)&&a.p<b.p,keepQ=(a,e)=>e>=0&&A[e]&&a.id!==e&&!btr(a,A[e])?e:-1;var nuQ=false;let kpN=0;const pick=()=>{if(dev&&fix>=0&&!(quest2(A[fix])&&(S.q||S.pend)))return A[fix];const{i,c}=fx(),w=nowOdds();if(i>=0&&!(c?.keep&&(isL(i)||isD(i))&&Math.random()<c.keep&&++kpN)&&!--S.buff[i]&&S.sel===i)S.sel=-1;let r=Math.random()*100;for(const a of A)if((r-=w[a.id])<0)return a;return sp7(i)?A[w.indexOf(Math.max(...w))]:A[c?.noc?3:0]};
 const pickHi=()=>{const{c,x}=fx(),w=odds(x,c?.noc).map((p,i)=>lv(A[i])>=(c?.min||2)&&!quest2(A[i])?p:0);let r=Math.random()*w.reduce((a,b)=>a+b);for(const a of A)if((r-=w[a.id])<0&&w[a.id])return a;return A[c?.min?7:5]};
@@ -4473,7 +4473,7 @@ const news=()=>{mlGo();const d=fbk.d,q=d.query(d.collection(fbk.db,'pulls'),d.or
 const cloud=()=>{accUI('');if(!FB)return;if(!S.name&&!tagOf())accOpen(true);fbReady.then(()=>fbk.h.onAuthStateChanged(fbk.auth,u=>{cu=u;cOn=false;mlOff?.();mlOff=null;mlNow=null;$('acme').textContent=u?'내 계정 ID 복사하기':'';off?.();off=null;room2=null;accUI();if(!u)return;$('acc').hidden=true;const go=k=>pull(true).then(()=>{news();accUI('');rkSig='';nmOK=null;nmAt=0;rkPush(true)?.catch(()=>{})}).catch(()=>{if(cu!==u)return;if(!k)memo('서버 기록을 아직 못 불러왔어요. 계속 해볼게요.','#ff9a5a');setTimeout(()=>cu===u&&!cOn&&go(k+1),6000)});go(0)})).catch(()=>accUI('로그인 서버에 연결하지 못했어요. 새로고침해 주세요.'))};
 return cloud})();
 // ── 새 버전 안내: 올릴 때마다 BUILD와 version.json의 build를 같은 숫자로 1씩 올림. 시련 중에는 띄우지 않음 ──
-const BUILD=55;let updNew=0,updAt=0,updMute=0,updGo=false,updAgain=false;
+const BUILD=56;let updNew=0,updAt=0,updMute=0,updGo=false,updAgain=false;
 const updCheck=async()=>{if(!/^https?:$/.test(location.protocol)||document.hidden||Date.now()-updAt<60000)return;updAt=Date.now();try{const r=await fetch('version.json?t='+updAt,{cache:'no-store'});if(!r.ok)return;const n=+(await r.json()).build||0;if(n<=BUILD){updNew=0;return}if(n===updNew)return;
   // 새 파일이 정말 내려오는지 확인하고, 브라우저에 남은 옛날 파일도 새 파일로 바꿔 둔 다음에만 안내
   const h=await fetch(location.href.split('#')[0],{cache:'reload'});if(h.ok&&(await h.text()).includes('const BUILD='+n+';'))updNew=n}catch{}};
