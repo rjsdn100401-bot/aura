@@ -489,7 +489,7 @@ html.em4,html.em4 body{overflow:hidden!important;background:#fff!important}#em4{
 <style>#mov{position:fixed;z-index:9999;inset:0;overflow-y:auto;display:grid;place-items:center;padding:20px 16px;background:#150a08;color:#fff1dc;word-break:keep-all;line-height:1.55}#mov[hidden]{display:none}#mov>div{width:min(100%,460px)}#mov h2{font-size:27px;color:#ffd34d;margin:0 0 8px}#mov p{margin:0 0 14px;font-size:17px}#mov ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px;font-size:16px}#mov li{padding:11px 13px;border-radius:12px;background:#ffffff14}#mov li b{display:block;color:#ffd34d}#mov button{width:100%;min-height:52px;font-size:19px;background:#ffd34d;color:#2a0f05}</style>
 <style>#upd{position:fixed;z-index:7;inset:62px 12px auto;margin:auto;width:fit-content;max-width:min(440px,calc(100% - 24px));display:flex;align-items:center;gap:10px;background:#150a08f2;color:#fff1dc;border:2px solid #ffd34d;border-radius:16px;padding:9px 10px 9px 16px;box-shadow:0 6px 20px #0009}#upd[hidden]{display:none}#upd p{word-break:keep-all;line-height:1.35}#upd button{flex:none;font-size:16px;min-height:44px;padding:4px 13px;background:#ffffff1f;color:#fff1dc}#upd #updgo{background:#ffd34d;color:#2a0f05}</style>
 <div id="upd" role="status" hidden><p>새 버전이 나왔어요!</p><button id="updgo">새로고침</button><button id="updno">나중에</button></div>
-<section id="bq" role="dialog" aria-modal="true" aria-labelledby="bqh" tabindex="-1" hidden><p><b id="bqh">나 잡아 봐!</b>도깨비를 누르면 계속 뽑을 수 있어요</p><button id="bqg" aria-label="도깨비 잡기"><svg viewBox="0 0 200 220" aria-hidden="true"><use href="#gob"/></svg></button></section>
+<section id="bq" role="dialog" aria-modal="true" aria-labelledby="bqh" tabindex="-1" hidden><p><b id="bqh">나 잡아 봐!</b><span id="bqn"></span></p><button id="bqg" aria-label="도깨비 잡기"><svg viewBox="0 0 200 220" aria-hidden="true"><use href="#gob"/></svg></button></section>
 <div id="gift" role="dialog" aria-modal="true" aria-labelledby="gifh" hidden><div><h2 id="gifh">선물이 도착했어요!</h2><div id="gifp"></div><p>원래 하던 분들께 드리는 선물이에요. 가방에서 마실 수 있어요.</p><button id="gifb">받기</button></div></div>
 <div id="ebs" role="dialog" aria-modal="true" aria-label="Empty 보스전 다시하기" hidden><div><h2 class="empT">{ Empty }</h2><p>가진 아우라와 기록은 바뀌지 않아요.</p><button class="hot" data-b="3">3막부터 노히트 도전<small>끝까지 한 대도 맞지 않으면 성공!</small></button><button data-b="1">처음부터 다시하기</button><div class="two"><button data-b="4">4막부터 연습</button><button data-b="5">5막부터 연습</button></div><button data-x="1">닫기</button></div></div>
 <form id="door" role="dialog" aria-label="이름 정하기" autocomplete="off" hidden><div><svg viewBox="0 0 200 220" aria-hidden="true"><use href="#gob"/></svg><h2>이름을 정해줘!</h2><input id="nick" maxlength="10" aria-label="게임에서 쓸 이름" placeholder="10글자까지" enterkeyhint="done"><p>같이 접속한 사람에게 보여요. 진짜 이름 말고 별명을 써주세요.</p><div class="go"><button type="button" id="rnd">랜덤</button><button id="enter">시작하기</button></div><button type="button" id="bakd">저장 코드로 이어서 하기</button></div></form>
@@ -1426,18 +1426,29 @@ const roll=n=>{const er=erOn(),hs=[];let gl=false;if(erOn()){n=1;if(auto)$('auto
 $('stage').onclick=e=>{if(!cut&&sk?.[0]==='jok'&&JKM&&!$('stage').classList.contains('big')){const r=$('stage').getBoundingClientRect();wake();JKM.tap(e.clientX-r.left,e.clientY-r.top,H,W)}if(!cut&&sk?.[0]==='emp'&&!busy&&!$('stage').classList.contains('big')){const r=$('stage').getBoundingClientRect();wake();EMW.tap(e.clientX-r.left,e.clientY-r.top,W,H)}cut?canSkip()&&cut.end():shrink()};
 $('emk').onclick=e=>{e.stopPropagation();const b=e.target.closest('button');if(!b||b.disabled||cut||busy)return;wake();b.dataset.m?EMW.cmd('mode',+b.dataset.m):EMW.cmd(b.dataset.k)};
 $('one').onclick=()=>bqAsk()||roll(1);$('tenb').onclick=()=>bqAsk()||roll(10);
-// ══ 오토마우스 확인 ══ 최근 누른 간격 200개 중 93%가 거의 똑같으면 물어봄. 게임의 '자동'과 도전 중에는 안 봄
-const BQN=200,bqD=[];let bqT=0,bqP=null,bqR=false,bqG=0;
+// ══ 오토마우스 확인 ══ 게임의 '자동'은 안 봄. 셋 중 하나면 도깨비가 나옴 (벌은 없음)
+// ① 최근 누른 간격 200개 중 93%가 거의 똑같음 ② 4초도 안 쉬고 5분 넘게 계속 누름 ③ 마우스가 한 점에서 꼼짝도 안 하고 8분 넘게 누름
+// 새로고침해도 이어지도록 이 기기에 적어 둠
+const BQN=200,BQK='dokkaebi-bq';let bqD=[],bqT=null,bqP=null,bqR=false,bqG=0,bqW=0,bqL={a:0,l:0,n:0},bqM={x:-1,y:-1,a:0,n:0},bqO=0,bqC=0,bqZ=0;
+try{const o=JSON.parse(localStorage.getItem(BQK)||'{}'),N=(v,d=0)=>Number.isFinite(v)?v:d;if(Array.isArray(o.d))bqD=o.d.filter(Number.isFinite).slice(-BQN);if(o.L)bqL={a:N(o.L.a),l:N(o.L.l),n:N(o.L.n)};if(o.M)bqM={x:N(o.M.x,-1),y:N(o.M.y,-1),a:N(o.M.a),n:N(o.M.n)};bqG=N(o.G);bqO=o.O?1:0}catch{}
+const bqSv=()=>{try{localStorage.setItem(BQK,JSON.stringify({d:bqD.map(v=>Math.round(v*10)/10),L:bqL,M:bqM,G:bqG,O:bqO}))}catch{}};
 const bqSame=()=>{if(bqD.length<BQN)return false;const m=[...bqD].sort((a,b)=>a-b)[BQN>>1],w=Math.min(25,Math.max(9,m*.04));return bqD.filter(d=>abs(d-m)<=w).length>=BQN*.93};
-const bqAdd=t=>{const d=t-bqT;bqT=t;if(d>20000||d<0){bqD.length=0;return}bqD.push(d);if(bqD.length>BQN)bqD.shift()};
-const bqClr=()=>{bqD.length=0;bqT=-1e9;bqG=0};
-addEventListener('pointerdown',e=>{if(!e.isTrusted||auto||!$('bq').hidden)return;const x=e.clientX,y=e.clientY;for(const k of['one','tenb']){const r=$(k).getBoundingClientRect();if(r.width&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom){bqP=[x,y];bqR=true;bqAdd(e.timeStamp);return}}},true);
+const bqLong=()=>bqL.n>=150&&bqL.l-bqL.a>3e5,bqStill=()=>bqM.n>=100&&bqL.l-bqM.a>48e4;
+const bqAdd=(t,x,y)=>{if(bqT!==null){const d=t-bqT;if(d>20000||d<0)bqD.length=0;else{bqD.push(d);if(bqD.length>BQN)bqD.shift()}}bqT=t;
+  const n=Date.now();if(n-bqL.l>4000||n<bqL.l)bqL={a:n,l:n,n:0};bqL.l=n;bqL.n++;if(x===undefined)bqM={x:-1,y:-1,a:n,n:0};else if(bqM.x===x&&bqM.y===y&&n>=bqM.a)bqM.n++;else bqM={x,y,a:n,n:0};if(++bqW%15===0)bqSv()};
+const bqClr=()=>{bqD.length=0;bqT=null;bqG=bqO=bqC=0;bqL={a:0,l:0,n:0};bqM={x:-1,y:-1,a:0,n:0};bqSv()};
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&(e.clientX!==bqM.x||e.clientY!==bqM.y))bqM={x:-1,y:-1,a:0,n:0}},{capture:true,passive:true});
+addEventListener('pointerdown',e=>{if(!e.isTrusted||auto||!$('bq').hidden)return;const x=e.clientX,y=e.clientY;for(const k of['one','tenb']){const r=$(k).getBoundingClientRect();if(r.width&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom){bqP=[x,y];bqR=true;e.pointerType==='mouse'?bqAdd(e.timeStamp,x,y):bqAdd(e.timeStamp);return}}},true);
 addEventListener('keydown',e=>{if(!e.isTrusted||e.repeat||auto||!$('bq').hidden||e.key!=='Enter'&&e.key!==' '||!['one','tenb'].includes(document.activeElement?.id))return;bqR=true;bqAdd(e.timeStamp)},true);
-// 진짜 누름 없이(꾹 누른 키·프로그램) 200번 이어서 뽑아도 물어봄
-const bqAsk=()=>{if(busy||auto||S.q)return false;if(bqR)bqG=0;else bqG++;bqR=false;if(bqG<BQN&&!bqSame())return false;bqGo();return true};
-const bqGo=()=>{const w=innerWidth,h=innerHeight,B=$('bqg');let x=0,y=0,i=0;do{x=12+Math.random()*(w-140);y=130+Math.random()*Math.max(1,h-290)}while(++i<60&&bqP&&Math.hypot(x+58-bqP[0],y+66-bqP[1])<150);B.style.left=x+'px';B.style.top=y+'px';$('bq').hidden=false;$('bq').focus({preventScroll:true});sfx(()=>arp([12,19,16,24],0,.08,.13))};
+// 진짜 누름 없이(꾹 누른 키·프로그램) 200번 이어서 뽑아도 물어봄. 時間 도전의 마지막 단계(꾹 눌러 뽑기)만 빼고 도전 중에도 봄
+const bqAsk=()=>{if(busy||auto||rush())return false;if(bqR)bqG=0;else bqG++;bqR=false;if(!bqO&&bqG<BQN&&!bqSame()&&!bqLong()&&!bqStill())return false;bqGo();return true};
+const bqMv=(X,Y)=>{const w=innerWidth,h=innerHeight,B=$('bqg');let x=0,y=0,i=0;do{x=12+Math.random()*(w-140);y=130+Math.random()*Math.max(1,h-290)}while(++i<60&&X!==undefined&&Math.hypot(x+58-X,y+66-Y)<150);B.style.left=x+'px';B.style.top=y+'px'},bqTx=t=>{$('bqh').textContent=t;$('bqn').textContent=`도깨비를 3번 잡으면 계속 뽑을 수 있어요 (${bqC}/3)`};
+const bqGo=()=>{bqO=1;bqC=0;bqZ=performance.now();bqSv();bqMv(bqP?.[0],bqP?.[1]);bqTx('나 잡아 봐!');$('bq').hidden=false;$('bq').focus({preventScroll:true});sfx(()=>arp([12,19,16,24],0,.08,.13))};
 $('bq').onkeydown=e=>{if(e.repeat)e.preventDefault()};
-$('bqg').onclick=e=>{e.stopPropagation();if(!e.isTrusted)return;$('bq').hidden=true;bqClr();pop(12);sfx(()=>arp([12,16,19,24],0,.05,.14));memo('잡았다! 계속 뽑아도 돼요.','#ffd35c');$('one').focus({preventScroll:true})};
+// 헛손질하면 처음부터. 아무 데나 마구 누르는 프로그램이 우연히 통과하지 못하게
+$('bq').onclick=e=>{if(!e.isTrusted||performance.now()-bqZ<350)return;if(bqC){bqC=0;bqTx('놓쳤다! 처음부터!')}};
+$('bqg').onclick=e=>{e.stopPropagation();if(!e.isTrusted||performance.now()-bqZ<350)return;bqZ=performance.now();if(++bqC<3){const r=$('bqg').getBoundingClientRect();bqMv(r.left+58,r.top+66);bqTx(bqC>1?'한 번만 더!':'앗, 들켰다!');sfx(()=>arp([12+bqC*4,19+bqC*4],0,.07,.14));if(e.detail===0)$('bqg').focus({preventScroll:true});return}
+  $('bq').hidden=true;bqClr();pop(12);sfx(()=>arp([12,16,19,24],0,.05,.14));memo('잡았다! 계속 뽑아도 돼요.','#ffd35c');$('one').focus({preventScroll:true})};
 $('auto').onclick=()=>{auto=!auto;pop(auto?12:2);$('auto').setAttribute('aria-pressed',auto);$('auto').textContent=auto?'멈추기':'자동';if(!busy){clearTimeout(timer);lock(false);if(auto)roll(1)}else lock(true)};
 $('grid').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled||busy)return;if(b.dataset.r)return replay(A[+b.dataset.r]);if(b.dataset.b){if(!auto&&!cut){pop();$('ebs').hidden=false;$('ebs').querySelector('.hot').focus({preventScroll:true})}return}clearTimeout(backT);wear(A[+b.id.slice(1)]);sfx(VOX[show.k]);save();render();$('stage').scrollIntoView({behavior:still.matches?'auto':'smooth'})};
 $('reset').onclick=()=>{pop(2);const y=$('yes');y.hidden=!y.hidden;$('reset').textContent=y.hidden?'처음부터 다시 하기':'아니요, 그대로 둘게요'};
