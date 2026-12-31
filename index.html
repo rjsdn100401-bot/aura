@@ -3584,7 +3584,7 @@ const news=()=>{const d=fbk.d,q=d.query(d.collection(fbk.db,'pulls'),d.orderBy('
 const cloud=()=>{accUI('');if(!FB)return;if(!S.name&&!tagOf())accOpen(true);fbReady.then(()=>fbk.h.onAuthStateChanged(fbk.auth,u=>{cu=u;cOn=false;off?.();off=null;room2=null;accUI();if(!u)return;$('acc').hidden=true;const go=k=>pull(true).then(()=>{news();accUI('');rkSig='';rkPush(true)?.catch(()=>{})}).catch(()=>{if(cu!==u)return;if(!k)memo('서버 기록을 아직 못 불러왔어요. 계속 해볼게요.','#ff9a5a');setTimeout(()=>cu===u&&!cOn&&go(k+1),6000)});go(0)})).catch(()=>accUI('로그인 서버에 연결하지 못했어요. 새로고침해 주세요.'))};
 return cloud})();
 // ── 새 버전 안내: 올릴 때마다 BUILD와 version.json의 build를 같은 숫자로 1씩 올림. 시련 중에는 띄우지 않음 ──
-const BUILD=36;let updNew=0,updAt=0,updMute=0,updGo=false,updAgain=false;
+const BUILD=37;let updNew=0,updAt=0,updMute=0,updGo=false,updAgain=false;
 const updCheck=async()=>{if(!/^https?:$/.test(location.protocol)||document.hidden||Date.now()-updAt<60000)return;updAt=Date.now();try{const r=await fetch('version.json?t='+updAt,{cache:'no-store'});if(!r.ok)return;const n=+(await r.json()).build||0;if(n<=BUILD){updNew=0;return}if(n===updNew)return;
   // 새 파일이 정말 내려오는지 확인하고, 브라우저에 남은 옛날 파일도 새 파일로 바꿔 둔 다음에만 안내
   const h=await fetch(location.href.split('#')[0],{cache:'reload'});if(h.ok&&(await h.text()).includes('const BUILD='+n+';'))updNew=n}catch{}};
