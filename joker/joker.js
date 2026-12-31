@@ -671,7 +671,7 @@ const hitA=(A,x,y)=>{for(const[id,X,Y,w,h]of BA)if(x>=X&&x<=X+w&&y>=Y&&y<=Y+h){i
 const LOOP={"askL": 10.56, "o1": 24.0, "o2": 12.8, "o3": 12.0, "h1": 12.0, "h2": 12.0, "hb": 2.1, "m1": 28.16, "m2": 25.28, "m3": 22.72, "bS": 25.92, "bR": 19.84},GAIN={yes:.95},url=n=>API.base+n+'?v='+API.v,rnd1=()=>Math.random();
 // ── 소리 ── 받아 온 파일은 두고, 풀어 놓은 소리는 쓰는 것만 남겨서 메모리를 아낌
 const RAW={},BUF={};let mg=null,sg0=null,mGain=null,cur=null,trk=null,gAc=null;
-const wire=()=>{const c=API.ac();if(!c)return null;if(gAc!==c){gAc=c;const k=c.createDynamicsCompressor();k.threshold.value=-7;k.ratio.value=5;mGain=c.createGain();mGain.gain.value=API.muted()?0:.85;k.connect(mGain).connect(c.destination);mg=c.createGain();sg0=c.createGain();mg.connect(k);sg0.connect(k);sg0.gain.value=.8}return c};
+const wire=()=>{const c=API.ac();if(!c)return null;if(gAc!==c){gAc=c;const k=c.createDynamicsCompressor();k.threshold.value=-7;k.ratio.value=5;mGain=c.createGain();mGain.gain.value=API.muted()?0:.85;k.connect(mGain).connect(API.out?.()||c.destination);mg=c.createGain();sg0=c.createGain();mg.connect(k);sg0.connect(k);sg0.gain.value=.8}return c};
 const getS=n=>RAW[n]||(RAW[n]=fetch(url(n+'.mp3')).then(r=>{if(!r.ok)throw Error(n);return r.arrayBuffer()}).catch(e=>{RAW[n]=null;throw e}));
 const dec=n=>BUF[n]||(BUF[n]=(async()=>{const a=await getS(n),c=wire();if(!c)throw 0;const b=await new Promise((r,x)=>{const p=c.decodeAudioData(a.slice(0),r,x);p?.catch?.(x)});return b})().catch(()=>{BUF[n]=null;return null}));
 const free=keep=>{for(const k in BUF)if(!keep.includes(k)&&k[0]!=='A')delete BUF[k]};
