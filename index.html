@@ -3055,8 +3055,8 @@ const dNul=(b,f,t,s)=>{const u=s/108,y=-s*.34,card=b===f,B=nBur(t);if(card){nSor
 // NT: 도형이 사라짐, 멈춤, 까만 화면, 다시 처음, 찢어짐, 정적, 등장. 소리는 immortal/nulG.mp3 (smp/nulG.py)와 시각을 맞춤
 const NT=[8.05,11.9,15.2,15.6,29.8,30.75,31];var N4=A.findIndex(a=>a.k==='four');
 // 인코딩이 깨진 글자. 한글이 빠진 자리는 전각 글자라서 줄 길이가 거의 안 변함
-const NHJ='깊납깁묻벋웍줆뷁쀍쟻궗뚮쒕떎꾩엫씠듃쓣섏뼱굹뜲퀝솪쫣뾸쳌톩횞읪쁽녔쉜쨌占쏙옙占쏙옙諛媛吏硫援釉濡�',NSP='？�？□■◆※§¤†‡¶◇▒▓░╬╫┼¿¡ÆØþð¥æß@#%&*＃＠％';
-var garb=(T,p,sd)=>{let o='';const C=[...T];for(let i=0;i<C.length;i++){const c=C[i],r=rnd(sd*7.31+i*3.17);if(r>=p){o+=c;continue}if(c===' '){o+=r<p*.12?'�':' ';continue}const u=rnd(sd*3.7+i*11.3),L=u<.66?NHJ:NSP;o+=u>.93?String(floor(rnd(sd+i*5)*900)+17):[...L][floor(rnd(sd*5.1+i*7.7)*[...L].length)]}return o};
+const NHJ='깊납깁묻벋웍줆뷁쀍쟻궗뚮쒕떎꾩엫씠듃쓣섏뼱굹뜲퀝솪쫣뾸쳌톩횞읪쁽녔쉜쨌占쏙옙占쏙옙諛媛吏硫援釉濡\uFFFD',NSP='？\uFFFD？□■◆※§¤†‡¶◇▒▓░╬╫┼¿¡ÆØþð¥æß@#%&*＃＠％';
+var garb=(T,p,sd)=>{let o='';const C=[...T];for(let i=0;i<C.length;i++){const c=C[i],r=rnd(sd*7.31+i*3.17);if(r>=p){o+=c;continue}if(c===' '){o+=r<p*.12?'\uFFFD':' ';continue}const u=rnd(sd*3.7+i*11.3),L=u<.66?NHJ:NSP;o+=u>.93?String(floor(rnd(sd+i*5)*900)+17):[...L][floor(rnd(sd*5.1+i*7.7)*[...L].length)]}return o};
 const n4L=()=>TALK.four,nLine=(q,n)=>{const L=n4L();let i=-1;for(let k=0;k<L.length;k++)if(q>=L[k][0])i=k;return i},nGL=['존재하지 않는 것이 여기 있다.','너는 나를 본 적이 없다.','이것은 저장되지 않았다.','돌아가는 길은 없어.'];
 const nTxt=(x,anim)=>{if(anim)say(x);else if($('nm').textContent!==x)$('nm').textContent=x};
 // 잡음 무늬 넉 장을 돌려 씀
