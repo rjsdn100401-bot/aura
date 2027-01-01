@@ -549,6 +549,13 @@ html.em4,html.em4 body{overflow:hidden!important;background:#fff!important}#em4{
 .nfd #one:active{transform:translate(5px,5px)}.nfd #one:disabled{opacity:1}.nfd #one:disabled::after{animation:n4l 1.3s steps(12) infinite}@keyframes n4l{from{background-size:0 100%}to{background-size:100% 100%}}
 .nfd #pad button:not(#one){background:#14161c;color:#fff;border-radius:0;box-shadow:inset 0 0 0 2px #e8edf4,4px 4px 0 #ffffff1f}.nfd #pad button:not(#one):active{background:#f5f6f8;color:#0a0b0d}
 .nfd :is(#ttl,h2){text-shadow:2px 0 0 #ff2a5a88,-2px 0 0 #18e0ff88}
+/* 뽑기 아래 버튼들: 작은 오류 창 여섯 개. 마우스를 올리거나 누르면 하얗게 뒤집히며 어긋남 */
+.nfd #tools button{position:relative;background:#14161c;color:#fff;border-radius:0;min-height:54px;padding-top:15px;box-shadow:inset 0 0 0 2px #e8edf4,4px 4px 0 #ffffff1f;text-shadow:calc(3px*var(--b4,0)) 0 0 #ff2a5acc,calc(-3px*var(--b4,0)) 0 0 #18e0ffcc}
+.nfd #tools button::before{content:'';position:absolute;left:2px;right:2px;top:2px;height:11px;background:linear-gradient(45deg,#0000 42%,#14161c 42% 58%,#0000 58%) calc(100% - 3px) 50%/7px 7px no-repeat,linear-gradient(-45deg,#0000 42%,#14161c 42% 58%,#0000 58%) calc(100% - 3px) 50%/7px 7px no-repeat,linear-gradient(#14161c,#14161c) 5px 50%/26px 3px no-repeat,#e8edf4}
+.nfd #tools button:disabled{opacity:.5}.nfd #tools button:active{transform:translate(3px,3px);background:#f5f6f8;color:#0a0b0d;box-shadow:inset 0 0 0 2px #0a0b0d,0 0 0 2px #f5f6f8}
+@media(hover:hover){.nfd #tools button:hover{--b4:1;background:#f5f6f8;color:#0a0b0d;animation:n4h .36s steps(1) 1}}
+.nfd #tools #achn{border-radius:0;box-shadow:0 0 0 2px #0a0b0d}
+.nfd :is(#namer,#ttb,#fold,#fdg,#jkb){border-radius:0;background:#14161c;box-shadow:inset 0 0 0 1.5px #aeb8c6}.nfd #grid button{border-radius:0}.nfd #grid .card{border-radius:0}
 @media(hover:none),(pointer:coarse){.s10-nfd{animation:s10y 2.4s both}@keyframes s10y{0%{opacity:0}14%,50%{opacity:.7}100%{opacity:0}}}
 @media(prefers-reduced-motion:reduce){:root:not(.mo) :is(.nfdT,.tt-nfd .tn,.nfd #one,.nfd #one::after){animation:none!important}}
 </style>
@@ -912,7 +919,7 @@ const A=[
 ['Overload', '극한', 6.241511544299752e-05, '#eef2ff', '#6a5aff', '#060620', '#1c1470', 'ovl'],
 ['Supernova', '극한', 4e-05, '#ffffff', '#ff5a92', '#04081a', '#0e4a66', 'nva'],
 ['블러드문', '특이점', 1.5000000150000002e-06, '#fff0ec', '#ff3a2a', '#12040c', '#6a0c18', 'bld'],
-['404', '극한', 3.3333333333333335e-05, '#ffffff', '#b8c8e0', '#060709', '#3a4150', 'nfd']
+['404', '극한', 2.4750000247500003e-05, '#ffffff', '#b8c8e0', '#060709', '#3a4150', 'nfd']
 ].map(([name,tier,p,c,d,a,z,k],id)=>({id,name,tier,p,c,d,a,z,k}));
 const N=A.length,rnd=i=>{const x=sin(i*127.1+3.7)*43758.5453;return x-floor(x)},PI=Math.PI,LV={희귀:1,영웅:2,전설:3,신화:4,태초:5,조건:6,초월:6,'조건 II':6,무한:7,시크릿:7,불멸:8,'시크릿+':8,극한:9,특이점:10},SK={134:['jok','패 뒤집기','섞는 중','조커 아우라 뽑기','조커가 패를 섞는 중…'],24:['dim4','차원 열기','차원 이동 중','4차원 아우라 뽑기','다른 차원을 찾는 중…'],38:['pix','시작!','로딩 중','픽셀 아우라 뽑기','불러오는 중…'],39:['ink','붓 들기','먹 가는 중','수묵 아우라 뽑기','먹이 번지는 중…'],48:['hwa','불 지피기','타오르는 중','火 아우라 뽑기','불씨를 찾는 중…'],49:['tim','시간 돌리기','시간 감는 중','時間 아우라 뽑기','다른 시간을 찾는 중…'],50:['mul','물결 일으키기','물결치는 중','水 아우라 뽑기','물속을 들여다보는 중…'],78:['dream','잠들기','꿈꾸는 중','꿈속 아우라 뽑기','다른 꿈을 찾는 중…'],79:['inf','무한 반복','돌고 도는 중','영원 아우라 뽑기','모든 세계를 도는 중…'],80:['maker','세상 빚기','빚는 중','별을 빚는 아우라 뽑기','새 별을 빚는 중…'],81:['pung','바람 일으키기','바람 부는 중','風 아우라 뽑기','바람을 따라가는 중…'],82:['earth','땅 일구기','땅을 다지는 중','土 아우라 뽑기','땅속을 들여다보는 중…'],96:['paper','종이 접기','사각사각 접는 중','종이 아우라 뽑기','종이를 펼치는 중…'],97:['neon','접속하기','신호 찾는 중','네온 아우라 뽑기','신호를 찾는 중…'],98:['toy','장난감 꺼내기','뒤적뒤적','장난감 아우라 뽑기','상자를 뒤지는 중…'],99:['stair','한 칸 더 오르기','올라가는 중','무한 계단 아우라 뽑기','끝없이 올라가는 중…'],100:['kal','만화경 돌리기','빙글빙글','만화경 아우라 뽑기','무늬가 바뀌는 중…'],130:['cdj','시합 신청하기','달려가는 중','J 아우라 뽑기','카드를 섞는 중…'],131:['cdq','꽃 건네기','꽃 피우는 중','Q 아우라 뽑기','카드를 섞는 중…'],132:['cdk','칼 뽑기','칼을 드는 중','K 아우라 뽑기','카드를 섞는 중…'],133:['cda','패 뒤집기','뒤집는 중','A 아우라 뽑기','카드를 섞는 중…']},lv=a=>LV[a.tier]||0;
 const dot=(g,x,y,r,c,o)=>{g.globalAlpha=o;g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(r,0),0,TAU);g.fill()};
@@ -1159,7 +1166,7 @@ const POT=[
 // 9~14: 어둠의 포션. 어둠의 부적을 끼고 0~5번 포션을 만들 때 가끔 나옴. 올려 주는 행운이 2배
 for(let i=0;i<6;i++){const p=POT[i];POT.push({n:'어둠의 '+p.n,t:p.t,c:p.c,l:p.l,x:+(1+2*(p.x-1)).toFixed(2),r:p.r,need:{},dark:true})}
 // 15: 교환소에서만 나오는 포션. 조건 아우라를 뺀 모든 등급이 똑같은 확률로 나옴
-const ERX=50000,ERN=1;POT.push({n:'{Error} 포션',t:'???',c:'#ff2a6a',l:'#2ae0ff',x:ERX,r:ERN,need:{},err:true,d:`<b>행운 50,000배!</b> 딱 <b>한 번</b>만 뽑을 수 있어요<br>불멸 87.2% · 극한 11.7%<br>쓰는 동안 <b>다른 포션과 부적은 오류</b>가 나서 적용되지 않아요<br>아주 가끔, 도감에 없는 것이 나온대요…`});
+const ERX=50000,ERN=1;POT.push({n:'{Error} 포션',t:'???',c:'#ff2a6a',l:'#2ae0ff',x:ERX,r:ERN,need:{},err:true,d:`<b>행운 50,000배!</b> 딱 <b>한 번</b>만 뽑을 수 있어요<br>불멸 87.7% · 극한 11.2%<br>쓰는 동안 <b>다른 포션과 부적은 오류</b>가 나서 적용되지 않아요<br>아주 가끔, 도감에 없는 것이 나온대요…`});
 // 16: 우주의 포션, 17: 어둠의 우주의 포션. 번호가 떨어져 있어서 행운 포션인지는 isL, 어둠은 isD로 물어봄
 POT.push({n:'우주의 포션',t:'무한',c:'#7a5cff',l:'#ffd6f6',x:8,r:10,need:{무한:1,초월:2}},{n:'어둠의 우주의 포션',t:'무한',c:'#7a5cff',l:'#ffd6f6',x:15,r:10,need:{},dark:true});
 const UP=16,isL=i=>i<6||i===UP,isD=i=>i>8&&i<15||i===17,dkOf=i=>i===UP?17:9+i,baseOf=i=>i===17?UP:i-9,MKL=[0,1,2,3,4,5,UP,6,7,8];
@@ -4723,7 +4730,7 @@ const n4=60/130*4;                                          // 404 130
 // 소리가 깨지는 자리(마디). 화면도 같은 때 깨짐
 const GL9=[7.75,9.25,10.75,13.75,15.25,17.75,19.25,21.75,23.25,25.75,37.75,39.25,41.5];
 Object.assign(AU,{
-nfd:{tier:'극한',name:'404',odd:3e6,song:'nfd.mp3',film:11*n4,ls:12*n4,le:44*n4,cls:'n4',cam:[1,.97],
+nfd:{tier:'극한',name:'404',odd:4040404,song:'nfd.mp3',film:11*n4,ls:12*n4,le:44*n4,cls:'n4',cam:[1,.97],
  P:{
  gl:[[0,0],[6*n4,.9,1],[6.5*n4,0],[26.5*n4,0],[26.95*n4,.9],[27*n4,.25,1],[28*n4,.03],[40*n4,.05],[42.9*n4,.5],[43*n4,1,1],[43.4*n4,0]],
  dv:[[0,.30],[6*n4,.95,1],[7.4*n4,.34],[11*n4,.32],[26*n4,.32],[27*n4,.36],[29.5*n4,1.25],[35*n4,1.3],[42.8*n4,.45],[43*n4,.32],[44*n4,.32]],
