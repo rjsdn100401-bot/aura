@@ -1191,10 +1191,10 @@ const lkE=l=>KEYS.map(k=>(l[k]||0).toString(36)).join(''),lkD=t=>typeof t==='str
 let prW=null,prA=false,prTk=0;
 const prNm=()=>{if(!VW)return;const pt=$('prf').getBoundingClientRect().top;for(const i of['nm','sub']){const e=$(i);e.classList.remove('vh');const y=Math.max(e.getBoundingClientRect().bottom,...[...e.querySelectorAll('*')].map(x=>x.getBoundingClientRect().bottom));e.classList.toggle('vh',y>pt+2)}},
 prBack=()=>{if(S.eq>=0){const a=A[S.eq];wear(a)}else{show=null;sky();nameC($('nm'));$('nm').textContent='아우라를 뽑아봐!';$('sub').textContent=allT()}},
-prShow=d=>{const a=A[d.eq]||null,h=!!a&&who2(a)!==a,l=lkD(d.lk);clearTimeout(backT);$('ten').innerHTML='';VW={eq:a&&!h?a.id:-1,look:l||{...BASE}};document.body.classList.add('vw');dress();
- if(a&&!h){const k=S.eq;wear(a);S.eq=k;burst=performance.now()}else{show=null;sky();nameC($('nm'));$('nm').textContent=a?'???':'장착한 아우라 없음';$('sub').textContent=a?'아직 만나지 못한 아우라예요':''}
+prShow=d=>{const a=A[d.eq]||null,h=!!a&&who2(a)!==a,l=lkD(d.lk);clearTimeout(backT);$('ten').innerHTML='';VW={eq:a?a.id:-1,look:l||{...BASE}};document.body.classList.add('vw');dress();
+ if(a){const k=S.eq;wear(a);S.eq=k;if(h)$('sub').textContent='등급 비밀';burst=performance.now()}else{show=null;sky();nameC($('nm'));$('nm').textContent='장착한 아우라 없음';$('sub').textContent=''}
  render();$('prN').textContent=cleanName(d.name)||'이름 없음';$('prG').innerHTML=gob(VW.look);const t=ttH(d.tt);$('prT').className=t?'acs rkT':'';$('prT').innerHTML=t||'';$('prS').innerHTML=[['뽑은 횟수',rkVal(d,'n')],['모은 종류',rkVal(d,'k')],['희귀도',rkVal(d,'score')]].map(([x,y])=>`<div><dt>${x}</dt><dd>${y}</dd></div>`).join('');
- const p=$('prA');p.textContent='';if(a){const b=document.createElement('b');b.textContent=h?'???':a.name;p.append('지금 장착한 아우라: ',b)}else p.textContent='지금은 아우라를 장착하지 않았어요.';if(!l){p.append(document.createElement('br'),'꾸민 모습은 이 사람이 새 버전으로 들어오면 보여요.')}
+ const p=$('prA');p.textContent='';if(a){const b=document.createElement('b');b.textContent=a.name;p.append('지금 장착한 아우라: ',b);if(h)p.append(' · 등급 비밀')}else p.textContent='지금은 아우라를 장착하지 않았어요.';if(!l){p.append(document.createElement('br'),'꾸민 모습은 이 사람이 새 버전으로 들어오면 보여요.')}
  $('rank').hidden=true;scrollTo(0,0);$('prf').hidden=false;$('prf').style.minHeight=Math.max(220,innerHeight-$('box').getBoundingClientRect().bottom)+'px';$('prf').scrollTop=0;prNm();setTimeout(prNm,350);setTimeout(prNm,1300);$('prx').focus({preventScroll:true});sfx(()=>arp([7,12,16],0,.05,.1))},
 prOpen=d=>{if(VW||!d)return;if(S.q||S.pend)return memo('도전을 마치면 프로필을 볼 수 있어요.','#ff9a5a');const k=++prTk;prA=auto;if(auto)$('auto').click();pop(9);
  // 자동 뽑기 중이면 하던 한 번을 마치고 보여 줌. 그 사이에 랭킹이 닫히면 그만둠
