@@ -1715,9 +1715,9 @@ const shSlot=()=>floor(now9()/SHT)+shOff,shRnd=k=>{let a=Math.imul(k^0x5eed,0x9e
 const shLeft=x=>x[6]?S.sb.k>shK&&S.sb.k<shK+3?0:Math.max(0,x[6]-(S.sb.k===shK?S.sb.n[x[0]]||0:0)):Infinity;
 // 에러코인이 나타났을 때 살 수 있는 개수: 1개 50%, 2개 30%, 3개 20%
 // 이벤트: 이 시간에는 에러 포션이 꼭 3개 나옴 (2026-12-31 13:30)
-const SHX=[999273,999299,999300];
+const SHX=[999273,999299,999300,999380];
 const shErr=k=>{const q=SHX.includes(k)?1:shRnd(k^0x3e77)(),x=[...SHE];x[6]=q<.5?1:q<.8?2:3;return x};
-const shStock=k=>{const r=shRnd(k);r();const e=shFx||r()<.30||SHX.includes(k),L=SHR.map(x=>[x,Math.pow(r(),1/x[5])]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]).filter(x=>!(x[4].t&&S.ac.includes(x[0]))).slice(0,4).sort((a,b)=>a[3]-b[3]);return{e,L:[...SHF,...L,...(e?[shErr(k)]:[])]}};
+const shStock=k=>{const r=shRnd(k);r();const e=shFx||r()<.50||SHX.includes(k),L=SHR.map(x=>[x,Math.pow(r(),1/x[5])]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]).filter(x=>!(x[4].t&&S.ac.includes(x[0]))).slice(0,4).sort((a,b)=>a[3]-b[3]);return{e,L:[...SHF,...L,...(e?[shErr(k)]:[])]}};
 const shOn=()=>S.tr>=10&&ckOK,SHQ=['어서 와, 작은 도깨비야…','정수의 냄새가 나는군.','천천히 골라. 밤은 길거든.','빛은 싸지만, 어둠은 비싸지.','여기서 본 건 비밀이야.','그 주머니, 꽤 묵직해 보이는데?'],SHZ=['어서 와 와 와 와 와—','작은 도깨… 0x1F47A …비야','그 물건… 내가 들여놓은 게 아니야.','ERR_MERCHANT_NOT_FOUND','지금 날 보고 있는 건… 누구지?','undefined의 냄새가 나는군.','도, 도망쳐… 농담이야. 농담이야. 농담이야.'];
 const GZ='@%#$&?!*░▒▓█<>/{}01',glx=(t,p)=>[...t].map(c=>c!==' '&&Math.random()<p?GZ[floor(Math.random()*GZ.length)]:c).join('');
 const pickP=t=>{const c={전설:['#fff0a8','#5aa8e8'],신화:['#ffd76b','#ff6a3a'],태초:['#fff4d0','#8a7aff'],초월:['#ffffff','#ff7ab0'],무한:['#ffffff','#7a4aff'],불멸:['#fff2c0','#d8342a']}[t],k='pk'+uid++;return`<svg viewBox="0 0 100 124" aria-hidden="true"><defs><radialGradient id="${k}"><stop offset="0" stop-color="${c[0]}"/><stop offset=".7" stop-color="${c[1]}"/><stop offset="1" stop-color="${sh(c[1],.5)}"/></radialGradient></defs><path d="M20 98Q50 84 80 98L86 116H14Z" fill="#3a1a5a" stroke="#b06aff" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="58" r="37" fill="url(#${k})" stroke="#fff" stroke-width="3"/>${starP(50,58,22,'#ffffff')}<path d="M26 48Q32 34 45 30" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".85"/>${spk(88,20,10,'#ffd34d')+spk(12,26,7,'#fff')}</svg>`},tagP=()=>`<svg viewBox="0 0 100 124" aria-hidden="true"><path d="M18 22H82V104L50 88L18 104Z" fill="#5a1f9e" stroke="#b06aff" stroke-width="4" stroke-linejoin="round"/>${starP(50,54,22,'#ffd34d')}<path d="M12 14H88V26H12Z" fill="#ffd34d" stroke="#8a5206" stroke-width="2.500" stroke-linejoin="round"/></svg>`;
@@ -6225,7 +6225,7 @@ const news=()=>{mlGo();alGo();const d=fbk.d,q=d.query(d.collection(fbk.db,'pulls
 const cloud=()=>{accUI('');if(!FB)return;if(!S.name&&!tagOf())accOpen(true);fbReady.then(()=>fbk.h.onAuthStateChanged(fbk.auth,u=>{cu=u;cOn=false;mlOff?.();mlOff=null;mlNow=null;alOff?.();alOff=null;alL=[];alB=Infinity;$('acme').textContent=u?'내 계정 ID 복사하기':'';off?.();off=null;room2=null;accUI();if(!u)return;$('acc').hidden=true;const go=k=>pull(true).then(()=>{news();accUI('');rkSig='';nmOK=null;nmAt=0;rkPush(true)?.catch(()=>{})}).catch(()=>{if(cu!==u)return;if(!k)memo('서버 기록을 아직 못 불러왔어요. 계속 해볼게요.','#ff9a5a');setTimeout(()=>cu===u&&!cOn&&go(k+1),Math.min(120000,6000*2**k))});go(0)})).catch(()=>accUI('로그인 서버에 연결하지 못했어요. 새로고침해 주세요.'))};
 return cloud})();
 // ── 새 버전 안내: 올릴 때마다 BUILD와 version.json의 build를 같은 숫자로 1씩 올림. 시련 중에는 띄우지 않음 ──
-const BUILD=73;let updNew=0,updAt=0,updMute=0,updGo=false,updAgain=false;
+const BUILD=74;let updNew=0,updAt=0,updMute=0,updGo=false,updAgain=false;
 const updCheck=async()=>{if(!/^https?:$/.test(location.protocol)||document.hidden||Date.now()-updAt<60000)return;updAt=Date.now();try{const r=await fetch('version.json?t='+updAt,{cache:'no-store'});if(!r.ok)return;const n=+(await r.json()).build||0;if(n<=BUILD){updNew=0;return}if(n===updNew)return;
   // 새 파일이 정말 내려오는지 확인하고, 브라우저에 남은 옛날 파일도 새 파일로 바꿔 둔 다음에만 안내
   const h=await fetch(location.href.split('#')[0],{cache:'reload'});if(h.ok&&(await h.text()).includes('const BUILD='+n+';'))updNew=n}catch{}};
